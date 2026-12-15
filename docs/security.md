@@ -200,7 +200,7 @@ API key or an organization seat whose agreement covers it are the safe choices.
 * Logs redact `cookie`, `authorization` and `set-cookie` headers. Tokens and codes are never logged.
 * The host stores only game outputs: validated results, the event log and per-task AI usage
   numbers. It stores no AI transcripts and no credentials.
-* Do not put company data into the game: no source code, patient data, internal documents or
+* Do not put company data into the game: no source code, customer or personal data, internal documents or
   production data. It is for entertainment only.
 
 ## Network
