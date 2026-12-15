@@ -1,0 +1,119 @@
+{
+  "id": "plant-match",
+  "product": {
+    "product": {
+      "name": "PlantMatch",
+      "company": "Leafy Hearts",
+      "pitch": "A dating app for houseplants: swipe right on sunlight, left on overwatering. Tonight a million lonely ferns go online at once."
+    },
+    "cto": { "name": "Rowan Fern", "style": "dreamy, talks in gardening metaphors, panics in Latin plant names" },
+    "actTitles": ["Opening Bloom", "Root Rot", "Second Season"],
+    "controls": {
+      "button": [
+        { "name": "Water Bomb", "buzz": "the hydration surprise" },
+        { "name": "Pollen Burst", "buzz": "the romantic dispersal event" },
+        { "name": "Super Like", "buzz": "the elevated affection signal" },
+        { "name": "Repot Request", "buzz": "the relocation workflow" },
+        { "name": "Fertiliser Drop", "buzz": "the growth stimulus package" },
+        { "name": "Leaf Polish", "buzz": "the foliage glow-up" },
+        { "name": "Bee Summon", "buzz": "the pollinator outreach" },
+        { "name": "Pruning Shears", "buzz": "the strategic trimming tool" },
+        { "name": "Mist Spray", "buzz": "the ambient moisture gesture" },
+        { "name": "Compost Flush", "buzz": "the organic recycling event" }
+      ],
+      "switch": [
+        { "name": "Sunlight Mode", "buzz": "the photon-first experience" },
+        { "name": "Cactus Filter", "buzz": "the prickly partner screen" },
+        { "name": "Night Watering", "buzz": "the after-dark hydration policy" },
+        { "name": "Moss Matching", "buzz": "the groundcover compatibility engine" },
+        { "name": "Bloom Alerts", "buzz": "the flowering notification stream" },
+        { "name": "Thorn Warning", "buzz": "the boundary disclosure" },
+        { "name": "Greenhouse Wifi", "buzz": "the conservatory connectivity" },
+        { "name": "Seed Sharing", "buzz": "the generational outreach" },
+        { "name": "Vine Climbing", "buzz": "the vertical ambition setting" },
+        { "name": "Shade Mode", "buzz": "the low-light lifestyle" }
+      ],
+      "dial": [
+        { "name": "Petal Servers", "buzz": "the floral compute fleet" },
+        { "name": "Match Workers", "buzz": "the compatibility labour force" },
+        { "name": "Root Shards", "buzz": "the underground data fragments" },
+        { "name": "Pollen Queues", "buzz": "the airborne backlog" },
+        { "name": "Sprout Pods", "buzz": "the seedling microservices" },
+        { "name": "Leaf Replicas", "buzz": "the foliage redundancy layer" },
+        { "name": "Bud Bots", "buzz": "the budding assistants" },
+        { "name": "Soil Nodes", "buzz": "the substrate cluster" },
+        { "name": "Rain Makers", "buzz": "the precipitation partners" },
+        { "name": "Garden Gnomes", "buzz": "the decorative support staff" }
+      ],
+      "lever": [
+        { "name": "Sun Exposure", "buzz": "the radiance commitment" },
+        { "name": "Soil Acidity", "buzz": "the substrate attitude" },
+        { "name": "Romance Level", "buzz": "the affection intensity" },
+        { "name": "Humidity", "buzz": "the atmospheric moisture stance" },
+        { "name": "Nutrient Dose", "buzz": "the wellness dosage" },
+        { "name": "Swipe Speed", "buzz": "the decision velocity" },
+        { "name": "Breeze Strength", "buzz": "the airflow ambition" },
+        { "name": "Pot Size", "buzz": "the living space allocation" },
+        { "name": "Growth Ambition", "buzz": "the upward trajectory" }
+      ],
+      "selector": [
+        { "name": "Planter Style", "buzz": "the container aesthetic", "stops": ["CLAY", "CERAMIC", "TEACUP"] },
+        { "name": "Match Mode", "buzz": "the commitment framework", "stops": ["CASUAL", "SERIOUS", "ETERNAL"] },
+        { "name": "Profile Filter", "buzz": "the visual self-presentation layer", "stops": ["NONE", "SEPIA", "SPARKLE"] },
+        { "name": "Date Venue", "buzz": "the encounter location strategy", "stops": ["WINDOWSILL", "GREENHOUSE", "JUNGLE"] },
+        { "name": "Season", "buzz": "the temporal growth context", "stops": ["SPRING", "SUMMER", "AUTUMN"] },
+        { "name": "Pet Policy", "buzz": "the companion animal stance", "stops": ["CATS", "DOGS", "SNAILS"] },
+        { "name": "Chat Tone", "buzz": "the conversational register", "stops": ["SHY", "WARM", "POETIC"] },
+        { "name": "Watering Plan", "buzz": "the hydration cadence", "stops": ["DAILY", "WEEKLY", "NEVER"] },
+        { "name": "Bloom Colour", "buzz": "the petal palette choice", "stops": ["PINK", "GOLD", "ULTRAVIOLET"] }
+      ]
+    },
+    "standups": [
+      {
+        "situation": "We open in five minutes. A sunflower in the beta has already matched with the sun, and the sun has not replied.",
+        "options": {
+          "hotfix": { "title": "Hotfix the matching rules", "after": "Plants can no longer match with stars. The servers sighed with relief: uptime's up." },
+          "pushback": { "title": "Open at dawn instead", "after": "We moved the opening to dawn, which the plants prefer anyway. Orders get a little more time." },
+          "intern": { "title": "Wake the intern", "after": "The intern is here, with a watering can and good intentions. They'll catch what we drop." }
+        }
+      },
+      {
+        "situation": "It's a hit. Ferns are sending each other love letters in pollen, and the message queue is sneezing.",
+        "options": {
+          "hotfix": { "title": "Turn off pollen attachments", "after": "Pollen attachments are off. The ferns are heartbroken, but the queue stopped sneezing." },
+          "pushback": { "title": "Slow the swiping down", "after": "Swiping now needs a deep breath first. Everyone has a bit more time." },
+          "intern": { "title": "Put the intern on moderation", "after": "The intern is moderating plant love letters. They say it's the best job they've ever had." }
+        }
+      },
+      {
+        "situation": "The roots are healing, but the morning rush is coming: every office plant in the country checks its matches at 9 a.m.",
+        "options": {
+          "hotfix": { "title": "Restore from the seed vault", "after": "Restored from the seed vault. A few matches were lost; the plants will grow new ones." },
+          "pushback": { "title": "Tell everyone it's a slow-growth launch", "after": "We called it a slow-growth launch. Marketing loves it. The clocks are kinder." },
+          "intern": { "title": "Give the intern the pager", "after": "The intern has the pager clipped to a cactus. Anything that slips, they've got." }
+        }
+      }
+    ],
+    "lines": {
+      "actStart": [
+        "Let's grow something beautiful tonight, team.",
+        "Every order is a seed. Plant them fast.",
+        "Gently, gently... no, quickly! Quickly is fine!",
+        "The ferns are counting on us."
+      ],
+      "lowUptime": [
+        "Monstera deliciosa! We're wilting!",
+        "Uptime is drooping like a thirsty basil!",
+        "Ficus! Ficus! Somebody water the servers!",
+        "This is root rot, people. Talk to each other!"
+      ],
+      "cleared": [
+        "Look at that. Healthy new growth.",
+        "Act done. Breathe in. Photosynthesise.",
+        "Beautiful. The ferns are blushing."
+      ],
+      "won": "We made it to morning! A million plants found love, and none of them is a cactus that matched with a balloon.",
+      "lost": "Total outage. The ferns have gone back to staring out of the window, alone."
+    }
+  }
+}

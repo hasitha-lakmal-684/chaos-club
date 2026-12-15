@@ -1,0 +1,104 @@
+{
+  "id": "code-freeze",
+  "pack": {
+    "title": "Code Freeze",
+    "lead": { "name": "Dana from Platform", "style": "calm, dry, has seen every outage twice" },
+    "controls": {
+      "button": [
+        { "name": "Deploy Button", "buzz": "the value delivery trigger" },
+        { "name": "Coffee Refill", "buzz": "the caffeine enablement workflow" },
+        { "name": "Rubber Duck", "buzz": "the conversational debugging asset" },
+        { "name": "Cache Purge", "buzz": "the memory detox initiative" },
+        { "name": "Panic Siren", "buzz": "the urgency alignment signal" },
+        { "name": "Snack Drawer", "buzz": "the morale replenishment unit" },
+        { "name": "Log Shredder", "buzz": "the historical footprint reducer" },
+        { "name": "Build Kicker", "buzz": "the artefact acceleration nudge" },
+        { "name": "Status Refresh", "buzz": "the transparency broadcast moment" },
+        { "name": "Pizza Hotline", "buzz": "the nutritional escalation channel" },
+        { "name": "Retro Gong", "buzz": "the reflection ceremony starter" },
+        { "name": "Plant Mister", "buzz": "the hydration-as-a-service device" }
+      ],
+      "switch": [
+        { "name": "Legacy Cron", "buzz": "the heritage scheduling paradigm" },
+        { "name": "Auto Invoice", "buzz": "the frictionless revenue capture" },
+        { "name": "Dark Mode", "buzz": "the low-luminance experience" },
+        { "name": "Beta Emojis", "buzz": "the next-gen sentiment glyphs" },
+        { "name": "Verbose Logging", "buzz": "the radical transparency journal" },
+        { "name": "Free Shipping", "buzz": "the zero-cost logistics promise" },
+        { "name": "Maintenance Mode", "buzz": "the planned availability pause" },
+        { "name": "Guest Checkout", "buzz": "the anonymous purchase journey" },
+        { "name": "Spellcheck Bot", "buzz": "the linguistic quality copilot" },
+        { "name": "Holiday Banner", "buzz": "the seasonal engagement ribbon" },
+        { "name": "Retry Forever", "buzz": "the infinite persistence strategy" },
+        { "name": "Strict Captcha", "buzz": "the human verification moat" }
+      ],
+      "dial": [
+        { "name": "Web Servers", "buzz": "the digital storefront fleet" },
+        { "name": "Worker Pods", "buzz": "the asynchronous labour force" },
+        { "name": "Queue Consumers", "buzz": "the backlog digestion squad" },
+        { "name": "Read Replicas", "buzz": "the data echo chamber" },
+        { "name": "Cache Nodes", "buzz": "the memory acceleration cluster" },
+        { "name": "Search Shards", "buzz": "the discovery fragments" },
+        { "name": "Support Bots", "buzz": "the empathy automation units" },
+        { "name": "Thumbnail Makers", "buzz": "the visual miniaturisation crew" },
+        { "name": "Email Senders", "buzz": "the outbound engagement team" },
+        { "name": "Load Testers", "buzz": "the stress simulation volunteers" }
+      ],
+      "lever": [
+        { "name": "Rate Limit", "buzz": "the request appetite governor" },
+        { "name": "Fan Speed", "buzz": "the thermal comfort posture" },
+        { "name": "Coffee Strength", "buzz": "the productivity concentrate" },
+        { "name": "Music Volume", "buzz": "the open-plan ambience level" },
+        { "name": "Alert Noise", "buzz": "the notification enthusiasm" },
+        { "name": "Test Coverage", "buzz": "the confidence quotient" },
+        { "name": "Meeting Load", "buzz": "the alignment density" },
+        { "name": "Font Size", "buzz": "the readability scale" },
+        { "name": "Backoff Delay", "buzz": "the patience interval" },
+        { "name": "Memory Limit", "buzz": "the cognitive capacity ceiling" }
+      ],
+      "selector": [
+        { "name": "Log Level", "buzz": "the observability verbosity posture", "stops": ["DEBUG", "INFO", "PANIC"] },
+        { "name": "Release Channel", "buzz": "the maturity pathway", "stops": ["ALPHA", "BETA", "STABLE"] },
+        { "name": "Office Lights", "buzz": "the workplace illumination mood", "stops": ["DIM", "NORMAL", "DISCO"] },
+        { "name": "Error Tone", "buzz": "the failure communication style", "stops": ["POLITE", "BLUNT", "DRAMATIC"] },
+        { "name": "Deploy Speed", "buzz": "the shipping cadence philosophy", "stops": ["CAREFUL", "NORMAL", "YOLO"] },
+        { "name": "Server Region", "buzz": "the geographic hosting strategy", "stops": ["NORTH", "SOUTH", "MOON"] },
+        { "name": "Code Review", "buzz": "the peer quality ritual", "stops": ["SKIM", "READ", "ARGUE"] },
+        { "name": "Standup Length", "buzz": "the daily sync duration", "stops": ["QUICK", "LONG", "EPIC"] },
+        { "name": "Theme Colour", "buzz": "the brand chroma expression", "stops": ["TEAL", "ORANGE", "BEIGE"] },
+        { "name": "Dashboard Mood", "buzz": "the telemetry intensity", "stops": ["CALM", "BUSY", "ON FIRE"] }
+      ]
+    },
+    "lines": {
+      "actStart": [
+        "Code freeze. Nothing changes unless someone shouts for it. So shout.",
+        "Quiet night so far. Let's keep it boring.",
+        "Orders are coming in. Read yours out, listen for your names.",
+        "Platform's stable. Mostly. Let's go."
+      ],
+      "lowUptime": [
+        "Uptime's sliding. I've seen worse. Not much worse.",
+        "The status page is turning a colour I don't like.",
+        "Someone's orders are timing out. Talk to each other!"
+      ],
+      "cleared": [
+        "Freeze held. The product team is on its way in.",
+        "Boring. Good. That's the job.",
+        "Nicely done. Stretch, refill the coffee."
+      ],
+      "won": "The platform held all night. Nobody will ever know how close it was.",
+      "lost": "Outage during the code freeze. That's a new one, even for me."
+    },
+    "plantable": [
+      { "flag": "Legacy Cron", "title": "Double trouble", "symptom": "Every scheduled job is running twice, and the second run keeps apologising for the first." },
+      { "flag": "Auto Invoice", "title": "The coffee machine is being billed", "symptom": "Every invoice is being emailed to the office coffee machine, and it has started paying them." },
+      { "flag": "Beta Emojis", "title": "Error messages are all crying faces", "symptom": "Every error message is now a single crying face, and nobody can tell which error is which." },
+      { "flag": "Verbose Logging", "title": "The disk is full of diaries", "symptom": "The servers are writing down every thought they have, and the disks are full of their diaries." },
+      { "flag": "Free Shipping", "title": "Shipping paperclips across the ocean", "symptom": "Every order ships for free, including one paperclip sent across the ocean by express boat." },
+      { "flag": "Spellcheck Bot", "title": "Everything has been corrected", "symptom": "Every product name has been helpfully corrected into a different word, and the shop now sells kettle mats." },
+      { "flag": "Holiday Banner", "title": "It is apparently December", "symptom": "The homepage is wishing everyone happy holidays and playing sleigh bells. It is not December." },
+      { "flag": "Retry Forever", "title": "One request that never gives up", "symptom": "One failed request keeps trying again and again, and the database has stopped answering the phone." },
+      { "flag": "Strict Captcha", "title": "Nobody can log in", "symptom": "To log in, users must now find every traffic light in the world. Nobody has finished yet." }
+    ]
+  }
+}

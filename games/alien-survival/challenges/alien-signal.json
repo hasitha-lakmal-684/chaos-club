@@ -1,0 +1,67 @@
+{
+  "id": "alien-signal",
+  "title": "The Signal",
+  "briefing": "Since the storm cleared, a seven-note signal has been repeating from somewhere east of camp. It is the first sign that something on this planet is paying attention. Decide how to approach it, how to answer, and what, if anything, to offer.",
+  "minContributors": 3,
+  "requiredRoles": ["engineer", "explorer", "commander"],
+  "clues": {
+    "scientist": [
+      { "id": "sig-oxygen", "text": "Air samples downwind of the signal source are almost pure oxygen, arriving in pulses." },
+      { "id": "sig-heat", "text": "Anything wet near the source evaporates instantly. It is extremely hot there." }
+    ],
+    "engineer": [
+      { "id": "sig-replay", "text": "The signal is a 7-note pattern. Our transmitter can replay it exactly." },
+      { "id": "sig-mayday", "text": "A mayday on our band would be broadband noise to anything that isn't human-built." }
+    ],
+    "explorer": [
+      { "id": "sig-dome", "text": "The source is a dome 2 km east. At chest height there's a tray-shaped slot." },
+      { "id": "sig-remote", "text": "Listening from camp only captures the melody. Nothing else comes through." }
+    ],
+    "commander": [
+      { "id": "sig-protocol", "text": "First-contact protocol: answer in their language, never ours." },
+      { "id": "sig-spare", "text": "We can spare minerals. We cannot spare water." }
+    ],
+    "medic": [{ "id": "sig-priority", "text": "Low oxygen is what will kill us first. Anything that helps there is worth a risk." }],
+    "pilot": [{ "id": "sig-power", "text": "On approach, the dome was the only thing on this planet emitting power." }],
+    "linguist": [{ "id": "sig-text", "text": "The pylon text near the dome reads: 'speak as we speak, give what is heavy'." }],
+    "quartermaster": [{ "id": "sig-stock", "text": "We have a few units of minerals and almost no spare water." }]
+  },
+  "slots": [
+    {
+      "id": "approach",
+      "label": "Approach",
+      "options": [
+        { "id": "send-team", "label": "Send a team to the source", "description": "Two survivors walk out.", "effects": { "oxygen": -5 } },
+        { "id": "listen-remote", "label": "Listen from camp", "description": "No risk, no walk.", "effects": {} },
+        { "id": "ignore", "label": "Ignore it", "description": "We have enough problems.", "effects": {} }
+      ]
+    },
+    {
+      "id": "response",
+      "label": "Response",
+      "options": [
+        { "id": "mimic-pattern", "label": "Replay its pattern", "description": "Answer with its own melody.", "effects": { "energy": -5 } },
+        { "id": "broadcast-mayday", "label": "Broadcast a mayday", "description": "Ask for help, loudly.", "effects": { "energy": -5 } },
+        { "id": "stay-silent", "label": "Stay silent", "description": "Just observe.", "effects": {} }
+      ]
+    },
+    {
+      "id": "offering",
+      "label": "Offering",
+      "options": [
+        { "id": "minerals", "label": "Minerals", "description": "A handful of metal ore.", "effects": { "minerals": -5 } },
+        { "id": "water", "label": "Water", "description": "Our most precious gift.", "effects": { "water": -15 } },
+        { "id": "nothing", "label": "Nothing", "description": "Keep everything.", "effects": {} }
+      ]
+    }
+  ],
+  "rules": [
+    { "when": { "approach": ["send-team"], "response": ["mimic-pattern"], "offering": ["minerals"] }, "verdict": "good", "effects": { "oxygen": 40 }, "setFlags": ["dome-friend"], "narrative": "The dome answers your melody, swallows the minerals, and opens a vent of fresh oxygen." },
+    { "when": { "approach": ["send-team"], "response": ["mimic-pattern"], "offering": ["nothing"] }, "verdict": "risky", "effects": { "oxygen": 15 }, "narrative": "The dome answers, waits, then opens a small vent for a short time." },
+    { "when": { "offering": ["water"] }, "verdict": "bad", "effects": { "health": -10 }, "narrative": "The water hits the hot tray and explodes into scalding steam." },
+    { "when": { "response": ["broadcast-mayday"] }, "verdict": "risky", "effects": {}, "narrative": "The dome ignores your mayday entirely." },
+    { "when": { "approach": ["send-team"], "response": ["stay-silent"] }, "verdict": "risky", "effects": {}, "narrative": "You stand at the dome in silence. Nothing happens." },
+    { "when": { "approach": ["listen-remote"] }, "verdict": "risky", "effects": {}, "narrative": "You record a lovely melody. That's all you get." },
+    { "when": { "approach": ["ignore"] }, "verdict": "risky", "effects": {}, "narrative": "You leave the signal alone. Whatever it was, it stays a mystery." }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "The Great Sourdough Heist",
+  "setting": "The Moonbase Bake-Off, the most serious baking contest on the Moon. The grand final starts in six hours.",
+  "incident": "Gerald, the base's forty-year-old prize sourdough starter, vanished from the locked proving cabinet overnight. The keypad log shows the cabinet was opened with the staff code. Only four people know that code.",
+  "suspects": [
+    {
+      "id": "s1",
+      "name": "Marguerite Flan",
+      "role": "The head judge",
+      "look": { "face": "long", "hair": "bun", "hairColour": "grey", "skin": "light", "accessory": "glasses", "outfit": "purple" },
+      "personality": "Precise and haughty; talks in baking metaphors",
+      "alibi": "Says she went to bed at midnight and slept until six. Nobody saw her.",
+      "secret": "She was secretly practising a lemon drizzle in the hydroponics bay oven. She wants to enter the contest she judges, next year.",
+      "knows": [
+        { "id": "f1", "topic": "incident", "text": "She heard the cabinet keypad beep at about twenty to three." },
+        { "id": "f2", "topic": "others", "text": "Rex has complained about Gerald's smell for weeks." }
+      ],
+      "lines": {
+        "alibi": "I retired at midnight, as any serious judge should. A well-rested palate is a fair palate.",
+        "incident": "I heard the cabinet keypad beep at about twenty to three. I assumed I was dreaming about crumb structure.",
+        "others": "Rex has whined about Gerald's aroma for weeks. Hardly the conduct of a man who respects fermentation.",
+        "crack": "Very well! I was in hydroponics, practising a lemon drizzle. I want to enter next year. A judge who bakes, the scandal! But I never touched Gerald.",
+        "deny": "That has nothing to do with me. Next question, and make it rise."
+      }
+    },
+    {
+      "id": "s2",
+      "name": "Rex Pumpernickel",
+      "role": "The maintenance engineer",
+      "look": { "face": "square", "hair": "short", "hairColour": "red", "skin": "tan", "accessory": "headphones", "outfit": "orange" },
+      "personality": "Grumpy and short-spoken; loves gadgets",
+      "alibi": "Says he spent all night fixing the air recycler on Deck 3.",
+      "secret": "He fell asleep in the recycler room and never fixed anything.",
+      "knows": [
+        { "id": "f3", "topic": "incident", "text": "The staff code was changed last week; only the four suspects got the new one." },
+        { "id": "f4", "topic": "others", "text": "He saw someone in a purple apron near hydroponics at about half past two." }
+      ],
+      "lines": {
+        "alibi": "Air recycler, Deck 3. All night. Ask the machine.",
+        "incident": "Code got changed last week. Only us four have the new one. So it's one of us.",
+        "others": "Saw someone in a purple apron near hydroponics around half two. Not my business.",
+        "crack": "Fine. I fell asleep in the recycler room. Never fixed it. Don't tell the commander. Still didn't take the smelly blob.",
+        "deny": "Don't know anything about that."
+      }
+    },
+    {
+      "id": "s3",
+      "name": "Pip Crumbsworth",
+      "role": "The defending champion",
+      "look": { "face": "round", "hair": "curly", "hairColour": "blond", "skin": "brown", "accessory": "bow", "outfit": "yellow" },
+      "personality": "Cheerful, chatty and a little too helpful",
+      "alibi": "Says she was stargazing in the observation lounge from two to three.",
+      "secret": "She took Gerald at 02:40 so her rival Olu couldn't use him in the final, fed him at three, and hid him in a jar in her own locker.",
+      "knows": [
+        { "id": "f5", "topic": "incident", "text": "Gerald must be fed at three every night or he sulks." },
+        { "id": "f6", "topic": "others", "text": "Olu was going to use Gerald in tonight's final." }
+      ],
+      "lines": {
+        "alibi": "I was stargazing in the observation lounge, two till three! The rings of Saturn were so pretty tonight. Well, they're always pretty.",
+        "incident": "Poor Gerald! He needs feeding at three or he sulks. I do hope someone's feeding him, wherever he is.",
+        "others": "Olu was going to use Gerald tonight, you know. Lucky him. I mean, unlucky now. Poor Olu!",
+        "crack": "Okay, okay, I wasn't in the lounge! I was walking. Thinking. About bread. Lots of people walk at night!",
+        "deny": "Hmm, no idea! Isn't that a funny thing, though? Anyway!"
+      }
+    },
+    {
+      "id": "s4",
+      "name": "Olu Ryeman",
+      "role": "The challenger",
+      "look": { "face": "heart", "hair": "mohawk", "hairColour": "blue", "skin": "dark", "accessory": "none", "outfit": "green" },
+      "personality": "Dramatic and competitive; quick to accuse others",
+      "alibi": "Says he was running on the gym treadmill from two to half past three.",
+      "secret": "He was on a forbidden video call to a famous Earth baker for tips, from the comms booth, when Gerald vanished.",
+      "knows": [
+        { "id": "f7", "topic": "incident", "text": "The judges had approved Gerald as his secret weapon for the final." },
+        { "id": "f8", "topic": "others", "text": "Pip asked him yesterday which starter he would use." }
+      ],
+      "lines": {
+        "alibi": "Treadmill, two till half three. Champions train while others sleep.",
+        "incident": "Gerald was MY secret weapon tonight. The judges approved it! Whoever did this wanted me to lose.",
+        "others": "Pip asked me yesterday which starter I'd use. Very curious, our Pip. Very curious.",
+        "crack": "Alright, I wasn't running. I was on a call to Earth, getting tips from a real baker. It's against the rules, I know. But I was on that call when Gerald vanished, I swear.",
+        "deny": "Irrelevant! Ask the others."
+      }
+    }
+  ],
+  "motives": [
+    { "id": "m1", "text": "To sell Gerald to an Earth bakery for a fortune" },
+    { "id": "m2", "text": "To stop a rival from using Gerald in the final" },
+    { "id": "m3", "text": "To get revenge for being thrown out of last year's contest" },
+    { "id": "m4", "text": "To get rid of Gerald's smell for good" }
+  ],
+  "evidence": [
+    { "id": "e1", "title": "Keypad log", "text": "The proving cabinet was opened with the staff code at 02:40 and closed again at 02:41.", "contradicts": [], "key": false },
+    { "id": "e2", "title": "Lounge camera", "text": "The observation lounge camera shows the room empty from 02:15 to 02:55. The telescope was never switched on.", "contradicts": ["s3"], "key": false },
+    { "id": "e3", "title": "Locker inspection", "text": "During a routine check, a jar labelled 'Gerald, do not touch' was seen in locker 7 of the contestants' changing room.", "contradicts": [], "key": true },
+    { "id": "e4", "title": "Locker list", "text": "Changing room lockers: 3 Olu Ryeman, 5 the judges' spare aprons, 7 Pip Crumbsworth, 9 empty.", "contradicts": [], "key": true },
+    { "id": "e5", "title": "Air recycler log", "text": "The Deck 3 air recycler logged no maintenance at all last night. Its fault light is still on.", "contradicts": ["s2"], "key": false },
+    { "id": "e6", "title": "Gym log", "text": "The gym treadmill was not used at any time between 01:00 and 06:00.", "contradicts": ["s4"], "key": false },
+    { "id": "e7", "title": "Comms log", "text": "A long video call to Earth was made from the comms booth between 02:35 and 03:05.", "contradicts": [], "key": false },
+    { "id": "e8", "title": "Hydroponics oven", "text": "The hydroponics bay oven ran from 02:20 to 03:10. A purple apron and a half-eaten lemon cake were left behind.", "contradicts": ["s1"], "key": false },
+    { "id": "e9", "title": "Feeding chart", "text": "Gerald's 03:00 feeding is ticked as done, signed 'fed' with a little heart over the i.", "contradicts": [], "key": false },
+    { "id": "e10", "title": "Entry forms", "text": "On this year's entry forms, only Pip Crumbsworth dots her i's with little hearts.", "contradicts": [], "key": false },
+    { "id": "e11", "title": "Complaint form", "text": "From Rex, last week: 'The starter smells like old socks. Move it or I will.'", "contradicts": [], "key": false },
+    { "id": "e12", "title": "Earth advert", "text": "Last month an Earth bakery advertised that it would pay any price for Gerald.", "contradicts": [], "key": false },
+    { "id": "e13", "title": "Last year's results", "text": "Last year Olu Ryeman was disqualified for a forbidden ingredient. He called the decision 'a crime against bread'.", "contradicts": [], "key": false },
+    { "id": "e14", "title": "Code memo", "text": "The staff code was changed last week. Only the four suspects were given the new code.", "contradicts": [], "key": false }
+  ],
+  "culpritId": "s3",
+  "motiveId": "m2",
+  "solution": "Pip Crumbsworth took Gerald at 02:40 to stop her rival Olu from using him in the final. She fed him at three out of guilt (the heart over the i gave her away), hid him in a jar in her own locker, number 7, and planned to find him again after winning. Her stargazing alibi fell apart: the lounge was empty and the telescope was never on. The others had secrets too: Marguerite was baking in secret, Rex was asleep, and Olu was on a forbidden call to Earth.",
+  "confession": "I just wanted to win fair and square! Well. Fair-ish. Square-adjacent. Gerald was perfectly happy in my locker. I fed him and everything!"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "crash-cause",
+  "title": "Why We Fell",
+  "briefing": "Before anyone climbs back into that ship, the crew needs to know why it fell out of the sky. If the cause is still there, the launch ends the same way. Name a suspect, choose your evidence, and decide on a fix.",
+  "minContributors": 3,
+  "requiredRoles": ["scientist", "engineer", "commander"],
+  "clues": {
+    "scientist": [
+      { "id": "why-residue", "text": "Fuel residue from the engine holds the same magnetic iron compound we found in the stream water." },
+      { "id": "why-clog", "text": "Magnetic dust clogs fuel injectors at high temperature." }
+    ],
+    "engineer": [
+      { "id": "why-logs", "text": "Engine logs show both injectors failing in the same second. That's fuel, not navigation." },
+      { "id": "why-filter", "text": "The remaining fuel could be cleaned with a magnetic separator." }
+    ],
+    "explorer": [
+      { "id": "why-dust", "text": "The dust here is magnetic everywhere. It sticks to every tool we own." },
+      { "id": "why-trek", "text": "The dome is a long round trip away, and the air out there is thin." }
+    ],
+    "commander": [
+      { "id": "why-nav", "text": "Navigation logs are clean. Our course was correct to the last second." },
+      { "id": "why-repeat", "text": "If we launch on the same fuel, we crash again." }
+    ],
+    "medic": [{ "id": "why-weak", "text": "Long treks are wearing down the injured." }],
+    "pilot": [{ "id": "why-cough", "text": "Right before the crash, the engines coughed twice. It felt like fuel starvation." }],
+    "linguist": [{ "id": "why-records", "text": "The dome's records mention 'ships that ate the dust and fell'." }],
+    "quartermaster": [{ "id": "why-fuel", "text": "We have exactly enough fuel for one launch attempt. There is no spare." }]
+  },
+  "slots": [
+    {
+      "id": "suspect",
+      "label": "Prime suspect",
+      "options": [
+        { "id": "fuel", "label": "Contaminated fuel", "description": "Something in the tanks.", "effects": {} },
+        { "id": "navigation", "label": "Navigation fault", "description": "We flew into it.", "effects": {} },
+        { "id": "sabotage", "label": "The dome brought us down", "description": "It was no accident.", "effects": {} }
+      ]
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence",
+      "options": [
+        { "id": "fuel-samples", "label": "Test the fuel", "description": "Samples from every tank.", "effects": { "energy": -5 } },
+        { "id": "black-box", "label": "Read the black box", "description": "Flight recorder data.", "effects": {} },
+        { "id": "dome-records", "label": "Ask the dome", "description": "A long walk east.", "effects": { "oxygen": -10 } }
+      ]
+    },
+    {
+      "id": "fix",
+      "label": "Fix",
+      "options": [
+        { "id": "filter-fuel", "label": "Filter the fuel", "description": "Pull out whatever is in it.", "effects": { "energy": -10 } },
+        { "id": "recalibrate", "label": "Recalibrate navigation", "description": "Reset every sensor.", "effects": { "energy": -5 } },
+        { "id": "negotiate", "label": "Negotiate with the dome", "description": "Ask it to let us go.", "effects": { "oxygen": -5 } }
+      ]
+    }
+  ],
+  "rules": [
+    { "when": { "suspect": ["fuel"], "evidence": ["fuel-samples", "black-box"], "fix": ["filter-fuel"] }, "verdict": "good", "effects": {}, "setFlags": ["fuel-clean"], "narrative": "The fuel is thick with magnetic dust. Filtered, it runs clean." },
+    { "when": { "fix": ["filter-fuel"] }, "whenFlags": ["separator-built"], "verdict": "good", "effects": { "energy": 10 }, "narrative": "The separator you built on the first day cleans the fuel in an hour and saves the cells." },
+    { "when": { "fix": ["filter-fuel"] }, "whenNotFlags": ["separator-built"], "verdict": "risky", "effects": { "equipment": -15 }, "narrative": "With no separator built, you improvise one from spare parts. It works, eventually." },
+    { "when": { "suspect": ["navigation"] }, "verdict": "risky", "effects": {}, "narrative": "Navigation was fine. The real fault is still sitting in the tanks." },
+    { "when": { "suspect": ["sabotage"] }, "verdict": "bad", "effects": { "health": -10 }, "narrative": "Blaming the dome gets you nowhere, and the argument leaves everyone rattled." },
+    { "when": { "suspect": ["fuel"], "fix": ["recalibrate", "negotiate"] }, "verdict": "risky", "effects": {}, "narrative": "You found the cause, then applied the wrong fix." },
+    { "when": { "evidence": ["dome-records"] }, "verdict": "risky", "effects": {}, "narrative": "The dome's records are beautiful and unreadable." }
+  ]
+}

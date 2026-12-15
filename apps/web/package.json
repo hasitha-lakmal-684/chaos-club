@@ -1,0 +1,26 @@
+﻿{
+  "name": "@chaos-club/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --proxy-config proxy.conf.json",
+    "build": "ng build"
+  },
+  "dependencies": {
+    "@angular/common": "~21.1.0",
+    "@angular/compiler": "~21.1.0",
+    "@angular/core": "~21.1.0",
+    "@angular/forms": "~21.1.0",
+    "@angular/platform-browser": "~21.1.0",
+    "@angular/router": "~21.1.0",
+    "@chaos-club/shared-contracts": "0.1.0",
+    "rxjs": "~7.8.0",
+    "socket.io-client": "^4.8.1",
+    "tslib": "^2.8.0"
+  },
+  "devDependencies": {
+    "@angular/build": "~21.1.0",
+    "@angular/cli": "~21.1.0",
+    "@angular/compiler-cli": "~21.1.0"
+  }
+}

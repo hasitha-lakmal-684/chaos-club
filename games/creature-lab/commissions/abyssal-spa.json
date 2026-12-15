@@ -1,0 +1,56 @@
+{
+  "title": "The Welcome Creature",
+  "client": "The Abyssal Spa and Wellness Retreat",
+  "brief": "A luxury spa at the bottom of the ocean wants a creature to greet its guests at the door. It must look relaxing. Guests have complained that the last one did not.",
+  "words": [
+    "a fluffy towel",
+    "a rubber duck",
+    "a scented candle",
+    "a cucumber slice",
+    "a hot tub",
+    "a sleepy jellyfish",
+    "a grumpy pufferfish",
+    "a bath bomb",
+    "a broken flip-flop",
+    "a silk bathrobe",
+    "a seashell",
+    "a snorkel",
+    "a sunburnt lobster",
+    "a lost sock",
+    "a soggy sandwich",
+    "a hairdryer",
+    "a lava lamp",
+    "a feather pillow",
+    "a wind chime",
+    "a bonsai tree",
+    "a teapot",
+    "a massage chair",
+    "a yoga mat",
+    "a pearl necklace",
+    "a hammock",
+    "a tired octopus",
+    "a starfish",
+    "a shower cap"
+  ],
+  "hybrids": [
+    "jelly",
+    "royal",
+    "haunted",
+    "inflatable"
+  ],
+  "job": {
+    "title": "Chief Relaxation Officer",
+    "questions": [
+      "How would you calm down a guest whose massage went wrong?",
+      "What is your greatest weakness?",
+      "Tell us about a time you handled conflict at work.",
+      "Why should we hire you over a slightly larger creature?",
+      "How do you handle pressure and tight deadlines?",
+      "What would your previous owner say about you?",
+      "Describe your ideal working day.",
+      "How do you get along with the rest of the team?",
+      "What salary are you expecting, in snacks?",
+      "Do you have any questions for us?"
+    ]
+  }
+}

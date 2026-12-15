@@ -1,0 +1,82 @@
+[
+  {
+    "id": "meteor-shower",
+    "title": "Meteor shower",
+    "text": "Meteorites streak down overnight. One dents the hull; the rest leave chunks of useful metal around camp.",
+    "when": { "minDay": 1 },
+    "effects": { "equipment": -5, "minerals": 10 },
+    "weight": 3
+  },
+  {
+    "id": "dust-devil",
+    "title": "Dust devil",
+    "text": "A dust devil tears through camp and rips open a water bladder before anyone can grab it.",
+    "when": { "minDay": 2, "resourceAbove": { "water": 30 } },
+    "effects": { "water": -10 },
+    "weight": 2
+  },
+  {
+    "id": "grateful-visitor",
+    "title": "A visitor",
+    "text": "A three-toed creature leaves a neat pile of edible roots by the hull. It seems to approve of something you did.",
+    "when": { "lastTier": ["success"] },
+    "effects": { "food": 10 },
+    "weight": 3
+  },
+  {
+    "id": "converter-failure",
+    "title": "Converter failure",
+    "text": "A power converter overheats and dies in the night.",
+    "when": { "minDay": 2, "resourceAbove": { "energy": 40 } },
+    "effects": { "energy": -10 },
+    "weight": 2
+  },
+  {
+    "id": "aurora",
+    "title": "Green aurora",
+    "text": "A green aurora fills the whole sky. For once, everyone sleeps properly.",
+    "when": { "resourceBelow": { "health": 70 } },
+    "effects": { "health": 10 },
+    "weight": 2
+  },
+  {
+    "id": "valve-left-open",
+    "title": "Valve left open",
+    "text": "In the chaos after the failed plan, nobody noticed an oxygen valve hissing all night.",
+    "when": { "lastTier": ["failure"] },
+    "effects": { "oxygen": -10 },
+    "weight": 3
+  },
+  {
+    "id": "buried-cache",
+    "title": "Buried cargo pod",
+    "text": "A half-buried cargo pod from the crash turns up behind a dune. Small mercies.",
+    "when": { "minDay": 3, "lastTier": ["partial", "failure"] },
+    "effects": { "food": 10, "water": 10 },
+    "weight": 3
+  },
+  {
+    "id": "fever",
+    "title": "Fever",
+    "text": "Dehydration headaches turn into fever for two of the crew.",
+    "when": { "resourceBelow": { "water": 20 } },
+    "effects": { "health": -10 },
+    "weight": 3
+  },
+  {
+    "id": "dome-hum",
+    "title": "The dome hums",
+    "text": "All night the dome hums softly to the east, and by morning the air in camp smells fresher.",
+    "when": { "flags": ["dome-friend"] },
+    "effects": { "oxygen": 10 },
+    "weight": 4
+  },
+  {
+    "id": "tremor",
+    "title": "Tremor",
+    "text": "A tremor rattles the camp. A shelf of spare parts crashes to the floor.",
+    "when": { "minDay": 3 },
+    "effects": { "equipment": -5 },
+    "weight": 1
+  }
+]

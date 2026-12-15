@@ -1,0 +1,135 @@
+{
+  "company": "Duckworth's Luxury Duck Spa",
+  "contact": "Pamela Duckworth, Chief Duck Officer",
+  "app": "QuackCare",
+  "pitch": "A wellness app for a luxury spa where every guest is a duck and every duck has opinions.",
+  "intro": "Hello agency! I run the country's only luxury spa for ducks. Our guests are discerning, damp and very demanding, and they want an app. I have written down what I need for each screen, and I have been extremely precise, because ducks notice everything. Please do not involve geese. Quack, Pamela.",
+  "screens": [
+    {
+      "title": "Book a Bath",
+      "opener": "Our ducks bathe by appointment only. Walk-ins cause splashing.",
+      "requirements": [
+        { "kind": "button", "icon": "duck", "label": "Book bath", "line": "A button with a duck on it that says \"Book bath\". Simple, elegant, damp." },
+        { "kind": "slider", "color": "blue", "label": "Water temp", "line": "A blue slider that says \"Water temp\". Our ducks are very particular." },
+        { "kind": "picture", "icon": "plant", "where": "top", "line": "At the top, a picture of a plant, for a calming spa atmosphere." }
+      ],
+      "aside": "Gerald the goose will try to book too. Geese are not welcome. This is a duck spa.",
+      "labels": ["Splash", "Cancel bath", "Bubbles", "VIP", "Towel"]
+    },
+    {
+      "title": "Feather Forecast",
+      "opener": "Ducks want to know the weather so they can plan their feathers.",
+      "requirements": [
+        { "kind": "picture", "icon": "moon", "color": "blue", "line": "A blue picture of the moon, for the night forecast." },
+        { "kind": "text", "label": "Fluffy today", "where": "top", "line": "At the top, some text that says \"Fluffy today\", because that is the forecast every day." },
+        { "kind": "counter", "color": "yellow", "icon": "star", "line": "A yellow counter with a star on it, for the number of sunny hours." }
+      ],
+      "aside": "Last year the forecast said rain, and we had to apologise to every duck personally.",
+      "labels": ["Drizzle", "Preen now", "Sunny", "Windy", "Stay in"]
+    },
+    {
+      "title": "Bread Allowance",
+      "opener": "Bread is a treat, not a lifestyle. The app has to keep count.",
+      "requirements": [
+        { "kind": "counter", "icon": "cake", "label": "Crumbs left", "line": "A counter with a cake on it that says \"Crumbs left\". We call all bread cake, to make it sound fancier." },
+        { "kind": "button", "color": "red", "where": "bottom", "line": "And a red button at the bottom to stop the bread, for emergencies." },
+        { "kind": "toggle", "color": "green", "label": "Seeds instead", "line": "A green toggle that says \"Seeds instead\", for the healthy ones." }
+      ],
+      "aside": "One duck, Margaret, has a gluten thing. She knows what she did.",
+      "labels": ["More bread", "Diet", "Treat day", "Crusts", "No more"]
+    },
+    {
+      "title": "Pond Playlist",
+      "opener": "Our ducks relax to music. Mostly smooth jazz, sometimes whale songs.",
+      "requirements": [
+        { "kind": "slider", "icon": "bell", "label": "Volume", "line": "A slider with a bell on it that says \"Volume\". Not too loud; ducks have sensitive ears, somewhere." },
+        { "kind": "toggle", "color": "purple", "where": "top", "line": "At the top, a purple toggle to turn the jazz on." },
+        { "kind": "picture", "icon": "fish", "color": "orange", "line": "And an orange picture of a fish, for the whale songs, which our ducks think are fish." }
+      ],
+      "aside": "Please, no bagpipes. There was an incident.",
+      "labels": ["Play", "Skip", "Quack along", "Shuffle", "Smooth jazz"]
+    },
+    {
+      "title": "Mood Ring",
+      "opener": "Every duck has moods. We would like to see them on a phone.",
+      "requirements": [
+        { "kind": "picture", "icon": "heart", "where": "top", "line": "At the top, a picture of a heart, so the screen feels caring." },
+        { "kind": "slider", "color": "yellow", "label": "Grumpy", "line": "A yellow slider that says \"Grumpy\", from slightly grumpy to Margaret." },
+        { "kind": "button", "icon": "duck", "color": "green", "line": "And a green button with a duck on it, to send the duck a hug." }
+      ],
+      "aside": "We tried real mood rings. They do not fit ducks.",
+      "labels": ["Happy", "Hug", "Calm", "Quack", "Feelings"]
+    },
+    {
+      "title": "Loyalty Card",
+      "opener": "Loyal ducks deserve rewards. Disloyal ducks know who they are.",
+      "requirements": [
+        { "kind": "counter", "color": "purple", "label": "Visits", "line": "A purple counter that says \"Visits\". Ten visits, and the eleventh bath is free." },
+        { "kind": "picture", "icon": "crown", "where": "bottom", "line": "At the bottom, a picture of a crown, for our gold members." },
+        { "kind": "text", "color": "red", "label": "Thank you", "line": "Some red text that says \"Thank you\". Ducks appreciate manners." }
+      ],
+      "aside": "We also have platinum members, but we do not talk about them in public.",
+      "labels": ["Free bath", "Redeem", "Join", "Points", "Gold"]
+    },
+    {
+      "title": "Emergency Waddle",
+      "opener": "Sometimes a duck needs to leave the spa in a hurry, usually because of Gerald.",
+      "requirements": [
+        { "kind": "button", "color": "red", "label": "Waddle away", "line": "A red button that says \"Waddle away\", nice and big." },
+        { "kind": "picture", "icon": "rocket", "color": "orange", "line": "An orange picture of a rocket, so they know it is fast." },
+        { "kind": "toggle", "icon": "bell", "where": "top", "line": "At the top, a toggle with a bell on it for the alarm." }
+      ],
+      "aside": "Gerald is a goose. I may have mentioned Gerald.",
+      "labels": ["Help", "Hide", "Call security", "Run", "All clear"]
+    },
+    {
+      "title": "Gift Shop",
+      "opener": "The gift shop sells tiny bathrobes, and it needs a screen of its own.",
+      "requirements": [
+        { "kind": "picture", "icon": "star", "where": "top", "line": "At the top, a picture of a star, because our robes are star quality." },
+        { "kind": "counter", "color": "blue", "label": "In basket", "line": "A blue counter that says \"In basket\"." },
+        { "kind": "button", "icon": "heart", "label": "Buy robe", "line": "A button with a heart on it that says \"Buy robe\"." }
+      ],
+      "aside": "The robes come in one size. Ducks are one size.",
+      "labels": ["Gift wrap", "Pay", "Robes", "Wishlist", "Slippers"]
+    }
+  ],
+  "voice": {
+    "nags": [
+      "I still cannot find {req}. I looked under every lily pad.",
+      "A reminder, with love: {req}. It was in my first email.",
+      "Margaret keeps asking about {req}. I keep telling her it is coming."
+    ],
+    "changes": [
+      "The board of ducks met. {old} is out; {new} is in.",
+      "Small change: please make {old} into {new}. The ducks were very clear.",
+      "I slept on it, and {old} should really be {new}."
+    ],
+    "additions": [
+      "Also, could we have {req}? The ducks insist.",
+      "New feature: {req}. It came up at the pond meeting.",
+      "One small extra: {req}. Small for you, huge for a duck."
+    ],
+    "reactions": {
+      "delighted": [
+        "Quack! That is a happy quack. That is exactly what we wanted.",
+        "Perfect. I am showing this to the ducks right now."
+      ],
+      "fine": [
+        "Mostly lovely. A few feathers out of place.",
+        "The ducks are cautiously optimistic, which for ducks is a lot."
+      ],
+      "upset": [
+        "Oh dear. Margaret has seen this, and she is not happy.",
+        "This is not what I asked for. A duck could have told you that."
+      ]
+    },
+    "emails": {
+      "delighted": "Hello team! The ducks loved the demo. Margaret smiled, which has never happened before. A few small changes below, then we fly. Quack, Pamela.",
+      "fine": "Hello team. Thank you for the demo. The ducks were polite about it, but I know my ducks. Some notes below, written slowly. Pamela.",
+      "upset": "Team. The demo was shown at the pond meeting. There was hissing, and not from Gerald. Please read my notes very carefully this time. Pamela."
+    },
+    "renewed": "Dear team, QuackCare is a triumph. Bookings are up, splashing is down, and Gerald has given up. The board of ducks has voted to keep you on for another season. Quack, Pamela Duckworth.",
+    "fired": "Dear team, the board of ducks has voted, and I am afraid we are going back to a clipboard. Margaret asked me to add that she never liked you. Quack, regretfully, Pamela Duckworth."
+  }
+}

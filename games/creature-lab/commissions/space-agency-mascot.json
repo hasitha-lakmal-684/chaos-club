@@ -1,0 +1,56 @@
+{
+  "title": "The Launch Mascot",
+  "client": "The Small Space Agency",
+  "brief": "A tiny space agency needs a mascot to wave at the cameras during its first launch. Budget: one roll of tape. Expectations: enormous.",
+  "words": [
+    "a rocket",
+    "an astronaut helmet",
+    "a satellite dish",
+    "a flying saucer",
+    "a shooting star",
+    "a cratered moon",
+    "a loose screw",
+    "a squeezy food tube",
+    "a big red button",
+    "a solar panel",
+    "a duct tape roll",
+    "a flaming meteor",
+    "a ringed planet",
+    "a wobbly space buggy",
+    "a telescope",
+    "a magnetic boot",
+    "a lunch box",
+    "a black hole",
+    "a comet",
+    "a little green alien",
+    "a radio antenna",
+    "a jetpack",
+    "a toolbox",
+    "a parachute",
+    "a space dog",
+    "a joystick",
+    "a countdown clock",
+    "a space station"
+  ],
+  "hybrids": [
+    "frozen",
+    "cowboy",
+    "origami",
+    "snoring"
+  ],
+  "job": {
+    "title": "Junior Astronaut",
+    "questions": [
+      "How would you explain a launch delay to a crowd of excited children?",
+      "What would you do if you got stuck on the Moon over the weekend?",
+      "Where do you see yourself in five years?",
+      "What is your greatest weakness?",
+      "Tell us about a time you handled conflict at work.",
+      "Why should we hire you over a slightly larger creature?",
+      "How do you handle pressure and tight deadlines?",
+      "What would your previous owner say about you?",
+      "Describe your ideal working day.",
+      "How do you get along with the rest of the team?"
+    ]
+  }
+}

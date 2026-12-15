@@ -1,0 +1,22 @@
+{
+  "id": "alien-survival",
+  "title": "Alien Survival",
+  "minPlayers": 4,
+  "maxPlayers": 8,
+  "startingResources": {
+    "health": 80,
+    "oxygen": 60,
+    "food": 50,
+    "water": 20,
+    "energy": 50,
+    "minerals": 10,
+    "equipment": 40
+  },
+  "upkeep": {
+    "flat": { "oxygen": 4, "food": 4, "water": 4 },
+    "perPlayer": { "oxygen": 1, "food": 1, "water": 1 }
+  },
+  "coreRoles": ["scientist", "engineer", "explorer", "commander"],
+  "extraRoles": ["medic", "pilot", "linguist", "quartermaster"],
+  "challenges": ["clean-water", "toxic-storm", "alien-signal", "repair-ship", "caves", "crash-cause", "escape"]
+}

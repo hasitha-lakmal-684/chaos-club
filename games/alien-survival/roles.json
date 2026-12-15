@@ -1,0 +1,50 @@
+[
+  {
+    "id": "scientist",
+    "name": "Scientist",
+    "tagline": "Biology, chemistry, and things that glow",
+    "description": "You analyse samples and spot what will poison the crew. Your lab readings are the only reason anyone trusts the water."
+  },
+  {
+    "id": "engineer",
+    "name": "Engineer",
+    "tagline": "If it's broken, it's yours",
+    "description": "You know what the wreck can still be turned into. Every repair costs parts the crew may need later."
+  },
+  {
+    "id": "explorer",
+    "name": "Explorer",
+    "tagline": "Maps, routes, and bad shortcuts",
+    "description": "You scouted the terrain while everyone else was unconscious. You know where things are and how far away."
+  },
+  {
+    "id": "commander",
+    "name": "Commander",
+    "tagline": "Keeps everyone alive, mostly",
+    "description": "You hold the mission logs and the supply forecasts. You know what the crew can afford to risk."
+  },
+  {
+    "id": "medic",
+    "name": "Medic",
+    "tagline": "Patches people, not hulls",
+    "description": "You know the symptoms, the treatments, and how few of them are left in the med kit."
+  },
+  {
+    "id": "pilot",
+    "name": "Pilot",
+    "tagline": "Saw the planet from above, briefly",
+    "description": "You remember the approach scans from before the crash. Some of it might even be right."
+  },
+  {
+    "id": "linguist",
+    "name": "Linguist",
+    "tagline": "Reads what wasn't written for us",
+    "description": "The alien markings near the crash site are starting to make sense to you. That isn't always comforting."
+  },
+  {
+    "id": "quartermaster",
+    "name": "Quartermaster",
+    "tagline": "Counts everything twice",
+    "description": "You know exactly what is left in the cargo hold, and what each plan would burn through."
+  }
+]

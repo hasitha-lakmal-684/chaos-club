@@ -1,0 +1,56 @@
+{
+  "title": "The Ring Bearer",
+  "client": "The Grand Hotel Wedding Department",
+  "brief": "A couple wants something unforgettable to carry the rings down the aisle. The hotel has promised them a creature. The hotel has not told them what kind.",
+  "words": [
+    "a confetti cannon",
+    "a wedding cake",
+    "a bouquet",
+    "a champagne cork",
+    "a diamond ring",
+    "a top hat",
+    "a bow tie",
+    "a tiara",
+    "a disco ball",
+    "a karaoke microphone",
+    "a love letter",
+    "a high heel",
+    "a chocolate fountain",
+    "a white dove",
+    "a horse carriage",
+    "a rattling tin can",
+    "a rain cloud",
+    "an old camera",
+    "a honeymoon suitcase",
+    "an ice swan",
+    "a candelabra",
+    "a gift box",
+    "a church bell",
+    "a balloon arch",
+    "a red rose",
+    "a lace glove",
+    "a violin",
+    "a wedding veil"
+  ],
+  "hybrids": [
+    "romantic",
+    "sporty",
+    "medieval",
+    "knitted"
+  ],
+  "job": {
+    "title": "Senior Wedding Coordinator",
+    "questions": [
+      "What would you do if the groom fainted at the altar?",
+      "Where do you see yourself in five years?",
+      "What is your greatest weakness?",
+      "Tell us about a time you handled conflict at work.",
+      "Why should we hire you over a slightly larger creature?",
+      "How do you handle pressure and tight deadlines?",
+      "What would your previous owner say about you?",
+      "Describe your ideal working day.",
+      "How do you get along with the rest of the team?",
+      "Do you have any questions for us?"
+    ]
+  }
+}

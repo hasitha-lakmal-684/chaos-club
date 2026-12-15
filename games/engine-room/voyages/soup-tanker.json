@@ -1,0 +1,34 @@
+{
+  "id": "soup-tanker",
+  "voyage": {
+    "ship": "SS Minestrone",
+    "setting": "A tanker carrying ten million litres of soup to a very hungry moon base. A storm of space hail has knocked out the autopilot, and the soup is starting to boil.",
+    "captain": { "name": "Captain Ladle", "style": "dramatic, food puns, panics about the soup before the crew" },
+    "shiftTitles": ["Hail Alley", "The Broth Nebula", "Final Approach"],
+    "controls": {
+      "button": ["Crouton Cannon", "Noodle Release", "Ladle Alarm", "Steam Burp", "Pepper Blaster", "Lid Slammer", "Dumpling Ejector", "Salt Siren", "Garnish Launcher", "Spoon Bell", "Broth Belch", "Bay Leaf Drop"],
+      "switch": ["Simmer Lock", "Stir Motor", "Fridge Mode", "Skin Remover", "Herb Mister", "Lid Seal", "Bubble Counter", "Pot Heater", "Splash Guard", "Taste Sensor", "Bowl Warmer", "Onion Shield"],
+      "dial": ["Soup Thickness", "Spice Level", "Boil Rate", "Noodle Length", "Garlic Flow", "Stock Pressure", "Carrot Grinder", "Cream Valve", "Steam Vent", "Bean Count", "Ladle Speed", "Tomato Ratio"],
+      "lever": ["Main Whisk", "Pot Tilt", "Drain Plug", "Broth Pump", "Celery Hatch", "Crane Arm", "Kettle Brake", "Strainer Lift", "Lentil Gate", "Pantry Door"],
+      "selector": [
+        { "name": "Soup Pressure", "stops": ["MILD", "WARM", "VOLCANIC"] },
+        { "name": "Noodle Shape", "stops": ["STRAIGHT", "CURLY", "CHAOS"] },
+        { "name": "Bread Mode", "stops": ["SOFT", "TOAST", "CROUTON"] },
+        { "name": "Cheese Grade", "stops": ["MILD", "SHARP", "HAUNTED"] },
+        { "name": "Bowl Size", "stops": ["CUP", "BOWL", "BATHTUB"] },
+        { "name": "Stir Pattern", "stops": ["CIRCLE", "FIGURE 8", "SPIRAL"] },
+        { "name": "Hail Shield", "stops": ["LOW", "HIGH", "SPOON"] },
+        { "name": "Moon Beacon", "stops": ["DIM", "BRIGHT", "DISCO"] },
+        { "name": "Soup Colour", "stops": ["GOLD", "RED", "GREEN"] },
+        { "name": "Thruster Feed", "stops": ["BROTH", "CREAM", "CHILLI"] }
+      ]
+    },
+    "lines": {
+      "shiftStart": ["The soup must reach the moon. The soup is all that matters.", "Steady hands, people. Steady ladles.", "Do you smell burning? Tell me you don't smell burning."],
+      "lowHull": ["We're losing broth! I can see stars through the pot!", "If this hull cracks, it's soup in space. Soup! In! Space!"],
+      "cleared": ["Souper work! I'm sorry. I'm not sorry.", "The soup survives another hour!", "Magnificent. The moon will eat tonight."],
+      "won": "Docking complete. The moon base is weeping with joy and slurping loudly.",
+      "lost": "The SS Minestrone is now a small, delicious nebula."
+    }
+  }
+}

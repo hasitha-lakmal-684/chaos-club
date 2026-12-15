@@ -1,0 +1,135 @@
+{
+  "company": "Marsh Manor Haunted Bed and Breakfast",
+  "contact": "Gwendolyn Marsh, Proprietor",
+  "app": "BooKing",
+  "pitch": "A booking app for a bed and breakfast where some of the guests are alive and the rest have been here since 1897.",
+  "intro": "Dear agency, I run a small, very old bed and breakfast. Some of our guests are ghosts, and they are tired of being left out of the digital revolution. I need an app. Each of you will get one screen; I have written down exactly what I want, as clearly as I can, given that the lights keep flickering. Kind regards, Gwendolyn.",
+  "screens": [
+    {
+      "title": "Ghost Check-in",
+      "opener": "Check-in is where our guests first meet the house, and the house is very particular.",
+      "requirements": [
+        { "kind": "button", "color": "purple", "label": "Boo", "line": "There must be a purple button that says \"Boo\". That is how the ghosts say hello, and it is rude not to answer." },
+        { "kind": "picture", "icon": "moon", "where": "top", "line": "Put a picture of the moon at the top, because nobody checks in before dark." },
+        { "kind": "counter", "color": "green", "label": "Guests alive", "line": "And a green counter labelled \"Guests alive\". Purely for our records." }
+      ],
+      "aside": "My late husband Bartholomew insisted on gold everything, but he is not paying for this app.",
+      "labels": ["Welcome", "Run", "Sign here", "Stay forever", "Keys"]
+    },
+    {
+      "title": "Room Service for Spirits",
+      "opener": "Ghosts get peckish around 3 AM, and they deserve to order like everyone else.",
+      "requirements": [
+        { "kind": "slider", "color": "blue", "label": "Spookiness", "line": "I want a blue slider called \"Spookiness\" so they can choose how much they rattle the plates." },
+        { "kind": "button", "icon": "cake", "label": "Order", "line": "A button with a cake on it that says \"Order\". Ghosts cannot eat cake, but they like to look at it." },
+        { "kind": "toggle", "color": "red", "where": "bottom", "line": "At the very bottom, a red switch so they can tell the living not to disturb them." }
+      ],
+      "aside": "Room 4 only ever orders soup. Ignore room 4.",
+      "labels": ["Soup", "Tea for one", "Rattle", "Midnight snack", "Room 4"]
+    },
+    {
+      "title": "Séance Scheduler",
+      "opener": "Our séances are fully booked, mostly by the same three ghosts.",
+      "requirements": [
+        { "kind": "text", "color": "purple", "where": "top", "line": "At the top, a line of purple text with the schedule, in a mysterious font if you can." },
+        { "kind": "toggle", "icon": "bell", "label": "Knock twice", "line": "A toggle with a bell on it that says \"Knock twice\", for guests who prefer a polite haunting." },
+        { "kind": "counter", "color": "orange", "label": "Spirits", "line": "An orange counter that says \"Spirits\", so we never overbook the dead again." }
+      ],
+      "aside": "We tried candles, but the insurance people had words.",
+      "labels": ["Book now", "Cancel", "Summon", "Who is there?", "Candle"]
+    },
+    {
+      "title": "Complaints from the Living",
+      "opener": "Some guests complain. We would like them to complain somewhere else, ideally inside the app.",
+      "requirements": [
+        { "kind": "button", "color": "red", "where": "bottom", "line": "Put a big red button at the bottom. It does not have to do anything; it just has to be there." },
+        { "kind": "slider", "icon": "ghost", "label": "How scared", "line": "A slider with a ghost on it that says \"How scared\", from mildly to extremely." },
+        { "kind": "picture", "icon": "coffee", "color": "yellow", "line": "And a yellow picture of a coffee, to calm them down." }
+      ],
+      "aside": "Mr Pemberton in room 7 has complained eleven times. He is not a guest. He is a ghost.",
+      "labels": ["Complain", "Too cold", "Refund", "Calm down", "Sorry"]
+    },
+    {
+      "title": "Breakfast Menu",
+      "opener": "Breakfast is served from seven until the cook vanishes, usually around nine.",
+      "requirements": [
+        { "kind": "picture", "icon": "cake", "where": "top", "line": "The menu opens with a picture of cake at the top. Cake is breakfast here." },
+        { "kind": "toggle", "color": "green", "label": "Extra toast", "line": "A green toggle that says \"Extra toast\". People always want extra toast." },
+        { "kind": "counter", "icon": "coffee", "label": "Cups", "line": "And a counter with a coffee on it that says \"Cups\", because we charge per cup." }
+      ],
+      "aside": "The porridge is haunted, but that is a separate issue.",
+      "labels": ["Eggs", "Porridge", "Order up", "No mushrooms", "Jam"]
+    },
+    {
+      "title": "Haunting Level",
+      "opener": "Every room can be set to a different level of haunting, like a thermostat but louder.",
+      "requirements": [
+        { "kind": "slider", "color": "purple", "label": "Haunting", "line": "A purple slider that says \"Haunting\", from a gentle draught to full chandelier." },
+        { "kind": "button", "icon": "ghost", "where": "top", "line": "At the top, a button with a ghost on it, for emergencies." },
+        { "kind": "text", "color": "blue", "label": "Sleep well", "line": "Somewhere, a line of blue text that says \"Sleep well\". It is a joke." }
+      ],
+      "aside": "Room 2 does not need a setting. Room 2 is always at maximum.",
+      "labels": ["Rattle chains", "Quiet please", "Whisper", "Lights off", "Night mode"]
+    },
+    {
+      "title": "Lost and Found",
+      "opener": "Guests leave things behind. The ghosts take them. We need a system.",
+      "requirements": [
+        { "kind": "picture", "icon": "crown", "color": "yellow", "line": "A yellow picture of a crown, because someone left a crown here in 1897 and nobody has claimed it." },
+        { "kind": "button", "color": "orange", "label": "Claim it", "line": "An orange button that says \"Claim it\"." },
+        { "kind": "counter", "icon": "star", "where": "bottom", "line": "At the bottom, a counter with a star on it for how many things are still missing." }
+      ],
+      "aside": "Please do not mention the left shoe. We do not talk about the left shoe.",
+      "labels": ["Report it", "Mine!", "Found", "Gloves", "Search"]
+    },
+    {
+      "title": "Guest Reviews",
+      "opener": "Reviews are very important to us, especially the ones written in the steam on the mirror.",
+      "requirements": [
+        { "kind": "slider", "icon": "star", "label": "Rating", "line": "A slider with a star on it that says \"Rating\". Five stars, obviously." },
+        { "kind": "toggle", "color": "blue", "where": "top", "line": "At the top, a blue toggle to hide the bad ones." },
+        { "kind": "button", "icon": "heart", "color": "red", "line": "And a red button with a heart on it, for guests who loved their stay or are too frightened to say otherwise." }
+      ],
+      "aside": "We once had a one-star review from a raven. We have appealed.",
+      "labels": ["Write review", "Five stars", "Hide", "Share", "Thank you"]
+    }
+  ],
+  "voice": {
+    "nags": [
+      "Also, I still do not see {req}. I asked nicely. The ghosts asked less nicely.",
+      "I mentioned {req} last time. I am mentioning it again.",
+      "Gentle reminder: {req}. The house is getting impatient."
+    ],
+    "changes": [
+      "Bartholomew had a word in my ear: {old} is all wrong. It should be {new}.",
+      "Small change: instead of {old}, I want {new}. Do not ask why.",
+      "The ghosts held a vote. {old} is out, and {new} is in."
+    ],
+    "additions": [
+      "New idea: {req}. It came to me in a dream, which in this house is not unusual.",
+      "Could we also have {req}? The cook suggested it before she vanished.",
+      "One more thing: {req}. Last one, I promise. Probably."
+    ],
+    "reactions": {
+      "delighted": [
+        "Oh, that is exactly it. The ghosts are applauding; you can hear it if you listen.",
+        "Perfect. I may cry, and so may the walls."
+      ],
+      "fine": [
+        "Hm. Most of it is there. The rest, I suppose, is haunted.",
+        "It is close. Bartholomew would say close is not good enough, but he is dead."
+      ],
+      "upset": [
+        "What is this? I asked for a screen, not a séance gone wrong.",
+        "No. No, no. The house is rattling, and not in a good way."
+      ]
+    },
+    "emails": {
+      "delighted": "Dear team, the demo was a triumph. Even the ghost in the attic stopped moaning for a minute. A few small changes, as promised. Warmly, Gwendolyn.",
+      "fine": "Dear team, thank you for the demo. Some of it was what I asked for, and some of it was, I assume, artistic. Please read my notes carefully this time. Regards, Gwendolyn.",
+      "upset": "Dear team, I showed the demo to the guests. Three of them fainted, and one of them was already dead. I have written my notes again, slowly. Gwendolyn."
+    },
+    "renewed": "Dear team, BooKing is live, and the house has never been happier. Bookings are up, complaints are down, and Mr Pemberton has finally checked out. I am renewing our contract for another hundred years. Gwendolyn Marsh.",
+    "fired": "Dear team, I have decided to go back to the guest book and a quill. The ghosts have asked me to say that they will be visiting your office. Please do not take it personally. Gwendolyn Marsh."
+  }
+}

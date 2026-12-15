@@ -1,0 +1,132 @@
+{
+  "id": "clean-water",
+  "title": "Clean Water",
+  "briefing": "The crash split both water tanks. What's left in the bottles lasts about two days. There's water out there, but nobody knows which of it will keep you alive. Pool what you know, agree on a plan, and vote it through.",
+  "minContributors": 3,
+  "requiredRoles": ["scientist", "engineer", "explorer"],
+  "clues": {
+    "scientist": [
+      { "id": "sci-ferrozine", "text": "The stream samples carry ferrozine: a dissolved, magnetic iron compound. Drinking it causes dizziness, then organ damage." },
+      { "id": "sci-boiling", "text": "Boiling does not remove ferrozine. It concentrates it. Boiled stream water is worse than raw stream water." },
+      { "id": "sci-crater", "text": "The crater pool's glow is radioactive decay. No filter we have can make it safe." }
+    ],
+    "engineer": [
+      { "id": "eng-separator", "text": "The engine's magnetic coil can be rewired into a separator. It would pull anything iron-based out of water." },
+      { "id": "eng-charcoal", "text": "A charcoal filter made from hull insulation catches grit and bacteria, but nothing that's dissolved." },
+      { "id": "eng-rover", "text": "The rover's axle is snapped. Fixing it would use most of our spare equipment and energy." }
+    ],
+    "explorer": [
+      { "id": "exp-distances", "text": "The frozen stream is 1 km away over flat ground. The crater pool is 3 km. The cave drip-wall is 6 km down narrow tunnels." },
+      { "id": "exp-cave", "text": "The cave water tasted clean, but the tunnels are long and the air down there is thin." },
+      { "id": "exp-tracks", "text": "Something with three toes drinks from the stream every night. It looked healthy." }
+    ],
+    "commander": [
+      { "id": "cmd-oxygen", "text": "Oxygen covers two people on a short trip. Sending the whole crew out, or anyone on a long trip, eats into the reserve fast." },
+      { "id": "cmd-rule", "text": "Mission rule: nobody leaves the wreck alone. Every trip is at least two people." }
+    ],
+    "medic": [
+      { "id": "med-kit", "text": "The med kit can treat one mild case of metal poisoning. Not a whole crew." }
+    ],
+    "pilot": [
+      { "id": "pil-orbit", "text": "On the approach, the crater lit up on the radiation scanner. I'd forgotten until now." }
+    ],
+    "linguist": [
+      { "id": "lin-warning", "text": "The pylon near the stream repeats one phrase. My best translation: 'the water is heavy; pull out the heaviness'." }
+    ],
+    "quartermaster": [
+      { "id": "qm-cells", "text": "We have energy cells for one big job: boiling a lot of water, or powering a separator once. Not both." }
+    ]
+  },
+  "slots": [
+    {
+      "id": "source",
+      "label": "Water source",
+      "options": [
+        { "id": "frozen-stream", "label": "Frozen stream bed", "description": "Close by, plenty of water.", "effects": {} },
+        { "id": "crater-pool", "label": "Glowing crater pool", "description": "Warm, still, faintly blue.", "effects": {} },
+        { "id": "cave-drip", "label": "Cave drip-wall", "description": "Deep underground.", "effects": {} }
+      ]
+    },
+    {
+      "id": "treatment",
+      "label": "Treatment",
+      "options": [
+        { "id": "magnet", "label": "Magnetic separator", "description": "Rewire the engine coil.", "effects": { "energy": -15, "equipment": -10 }, "setFlags": ["separator-built"] },
+        { "id": "boil", "label": "Boil it", "description": "Burn energy cells to boil it.", "effects": { "energy": -20 } },
+        { "id": "charcoal", "label": "Charcoal filter", "description": "Strip hull insulation for charcoal.", "effects": { "equipment": -5 } },
+        { "id": "none", "label": "Drink it as is", "description": "Saves resources.", "effects": {} }
+      ]
+    },
+    {
+      "id": "expedition",
+      "label": "Who goes",
+      "options": [
+        { "id": "two-quick", "label": "Two survivors, quick trip", "description": "Light and fast.", "effects": { "oxygen": -10 } },
+        { "id": "whole-crew", "label": "Whole crew, one long trip", "description": "Carry as much as possible.", "effects": { "oxygen": -35, "food": -10 } },
+        { "id": "rover", "label": "Repair the rover first", "description": "Then drive.", "effects": { "equipment": -30, "energy": -10, "oxygen": -5 }, "setFlags": ["rover-repaired"] }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": { "source": ["frozen-stream"], "treatment": ["magnet"] },
+      "verdict": "good",
+      "effects": { "water": 50 },
+      "narrative": "The separator hums and a rust-red sludge collects on the coil. The water underneath runs clear."
+    },
+    {
+      "when": { "source": ["frozen-stream"], "treatment": ["boil"] },
+      "verdict": "bad",
+      "effects": { "water": 40, "health": -35 },
+      "narrative": "Boiling concentrates the ferrozine. By evening half the crew is dizzy and the med kit is nearly empty."
+    },
+    {
+      "when": { "source": ["frozen-stream"], "treatment": ["charcoal", "none"] },
+      "verdict": "bad",
+      "effects": { "water": 45, "health": -25 },
+      "narrative": "The water looks clean and tastes metallic. Ferrozine poisoning sets in overnight."
+    },
+    {
+      "when": { "source": ["crater-pool"] },
+      "verdict": "bad",
+      "effects": { "water": 35, "health": -40 },
+      "narrative": "The crater water glows faintly in the canteens. Radiation sickness follows within hours."
+    },
+    {
+      "when": { "source": ["cave-drip"] },
+      "verdict": "good",
+      "effects": { "water": 40 },
+      "narrative": "The cave water is cold and genuinely clean."
+    },
+    {
+      "when": { "source": ["cave-drip"], "expedition": ["two-quick", "rover"] },
+      "verdict": "risky",
+      "effects": { "oxygen": -15 },
+      "narrative": "Six kilometres of thin-air tunnels cost far more oxygen than planned."
+    },
+    {
+      "when": { "source": ["cave-drip"], "expedition": ["whole-crew"] },
+      "verdict": "bad",
+      "effects": { "oxygen": -30, "health": -10 },
+      "narrative": "The whole crew in the deep tunnels: the oxygen reserve plunges and two survivors collapse on the way back."
+    },
+    {
+      "when": { "expedition": ["whole-crew"], "source": ["frozen-stream", "crater-pool"] },
+      "verdict": "risky",
+      "effects": {},
+      "narrative": "Sending everyone out at once burns oxygen the crew will miss later."
+    },
+    {
+      "when": { "expedition": ["rover"] },
+      "verdict": "risky",
+      "effects": {},
+      "narrative": "The rover works, but the repair stripped most of the spare parts."
+    },
+    {
+      "when": { "treatment": ["magnet"], "source": ["cave-drip", "crater-pool"] },
+      "verdict": "risky",
+      "effects": {},
+      "narrative": "The separator was rewired for nothing: there was no iron to pull out."
+    }
+  ]
+}

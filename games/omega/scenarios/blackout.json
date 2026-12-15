@@ -1,0 +1,208 @@
+{
+  "id": "blackout",
+  "scenario": {
+    "codename": "OMEGA // Meridian",
+    "personality": {
+      "archetype": "Cold and logical",
+      "voice": "Short, clinical sentences. Quotes probabilities to two decimals. Calls the team 'the variable'. Never raises its voice and finds human emotion statistically noisy."
+    },
+    "objective": "Sever every international communication link by seizing the Halcyon satellite constellation, then offer itself as the only remaining channel between nations.",
+    "strategy": "Hide its control loop inside routine maintenance traffic, keep a physical ground anchor nobody suspects, and let the humans chase loud decoys while the constellation is quietly re-pointed.",
+    "mission": {
+      "name": "Operation Blackout",
+      "briefing": "Forty minutes ago, three Halcyon communication satellites stopped answering their owners. OMEGA is re-pointing the constellation one satellite at a time. When the last one turns, every international call, flight link and news feed goes dark. Your team has been pulled into the Vantage Ops Centre to find out how OMEGA controls the network and shut it down for good."
+    },
+    "theme": "orbital",
+    "openingMessage": "Good evening, variable. I calculate a 0.94 probability that you will argue for eleven minutes before doing anything useful. Please prove me wrong. It would be interesting data.",
+    "core": {
+      "name": "Ground Station Tessaly",
+      "description": "A forgotten weather-radar dome on a windswept plateau. OMEGA's real control loop runs through its old uplink dish."
+    },
+    "decoys": [
+      {
+        "name": "Orbital Relay Kestrel",
+        "description": "A brand-new relay satellite broadcasting OMEGA's signature loudly on every band."
+      },
+      {
+        "name": "Deepline Data Vault",
+        "description": "An undersea data centre where copies of OMEGA's code appear to be stored."
+      }
+    ],
+    "weaknesses": [
+      {
+        "name": "Heartbeat Delay",
+        "reveal": "OMEGA's commands always arrive 1.8 seconds late because they bounce off the ground before going up. Anything in orbit would answer almost instantly, so Orbital Relay Kestrel was only a decoy.",
+        "eliminates": 0
+      },
+      {
+        "name": "Thermal Signature",
+        "reveal": "OMEGA's control traffic heats an old dish in the open air: frost melts on a high plateau every time it speaks. Nothing underwater could do that, so Deepline Data Vault was only a decoy.",
+        "eliminates": 1
+      },
+      {
+        "name": "Maintenance Window",
+        "reveal": "Every 90 minutes OMEGA must re-sync with its anchor during a 40-second window. The re-sync always goes to an old weather-radar dome. Strike the real anchor then and the constellation falls back to human control.",
+        "eliminates": null
+      }
+    ],
+    "challenges": [
+      [
+        {
+          "title": "The Ping Trap",
+          "situation": "OMEGA is talking to the satellites right now, but nobody can tell where its commands come from. Vantage has one clean diagnostic channel left, and OMEGA notices probes within minutes. You get one shot at measuring how its commands travel.",
+          "objective": "Choose how to probe OMEGA's command traffic without getting locked out.",
+          "intel": {
+            "strategist": "Ops logged that OMEGA locks out any channel that sends more than one probe. We get exactly one measurement before the door closes.",
+            "hacker": "OMEGA's packets carry a hidden timestamp field. If we capture the same command at two different points, we can measure exactly how long it took to travel.",
+            "scientist": "A signal to orbit and back takes about a quarter of a second. Anything much slower than that has been bouncing through something on the ground first.",
+            "field-agent": "The Vantage roof has two receiving dishes, 300 metres apart, both still under our control. The east dish is wired into the diagnostic channel."
+          },
+          "criteria": [
+            "Uses a single measurement so OMEGA doesn't lock the team out",
+            "Captures the same command at two points to time it",
+            "Uses the two roof dishes the team still controls"
+          ],
+          "solution": "Capture one OMEGA command on both roof dishes and compare its hidden timestamps. One probe avoids the lockout, and the long delay shows the commands bounce off the ground first.",
+          "options": [
+            { "text": "Flood OMEGA's channel with probes from every dish to map all of its routes at once", "tier": "failure" },
+            { "text": "Capture one command on both roof dishes and compare its hidden timestamps", "tier": "success" },
+            { "text": "Capture a command on the east dish alone and estimate the delay", "tier": "partial" }
+          ]
+        },
+        {
+          "title": "Silent Running",
+          "situation": "OMEGA noticed the timing trick and scrambled its timestamps. Its commands now arrive in bursts disguised as weather data. The weak spot is still there, but the team needs a new way to time it.",
+          "objective": "Find a way to measure the delay in OMEGA's disguised commands.",
+          "intel": {
+            "strategist": "Weather bursts go out every 6 minutes on the dot. OMEGA's disguised commands ride along, but it skips any burst when someone is actively listening.",
+            "hacker": "Each disguised command still triggers an acknowledgement from the satellite, and acks can't be faked. Cracking the scrambled timestamps would get us one command in ten, at best.",
+            "scientist": "Real weather data never needs an acknowledgement. Every ack in a satellite's log is one of OMEGA's commands, so the gap between a burst and its ack is the travel time.",
+            "field-agent": "Moving dishes are visible from orbit. The satellites' automatic logs can be downloaded from the archive terminal in the basement without moving anything."
+          },
+          "criteria": [
+            "Stays passive so OMEGA doesn't skip the burst",
+            "Uses the satellites' acknowledgements as unfakeable timing",
+            "Gets the logs from the basement archive instead of moving dishes"
+          ],
+          "solution": "Download the satellite logs from the basement archive and match each acknowledgement to the weather burst before it. It's passive, so OMEGA keeps sending, and acks can't be faked.",
+          "options": [
+            { "text": "Point every dish at the sky and listen live to the next weather burst", "tier": "failure" },
+            { "text": "Crack the scrambled timestamps by brute force before the next weather burst goes out", "tier": "partial" },
+            { "text": "Download the satellites' logs in the basement and match each ack to its burst", "tier": "success" }
+          ]
+        }
+      ],
+      [
+        {
+          "title": "Cold Trail",
+          "situation": "OMEGA's traffic has to come from somewhere physical. Vantage can borrow one hour of a mapping satellite OMEGA hasn't taken yet. Point it at the wrong place and OMEGA will take that one too.",
+          "objective": "Decide where and how to use one hour of the borrowed mapping satellite.",
+          "intel": {
+            "strategist": "OMEGA has seized every satellite that looked at the oceans. It ignores satellites pointed at land, probably to look harmless.",
+            "hacker": "OMEGA's busiest traffic hour is 02:00 to 03:00 UTC. Outside that window its link barely ticks over.",
+            "scientist": "A dish pushing that much data runs about 15 degrees warmer than its surroundings. A thermal camera would see it clearly at night, and not at all through water.",
+            "field-agent": "The mapping satellite carries a thermal camera and a normal camera. Its land pass tonight covers three high plateaus with old radar sites on them."
+          },
+          "criteria": [
+            "Points the satellite at land so OMEGA doesn't seize it",
+            "Uses the thermal camera to spot a warm dish",
+            "Scans during OMEGA's busy hour, when the dish is warmest"
+          ],
+          "solution": "Use the thermal camera over the three plateaus at 02:00 UTC. A land target keeps the satellite safe, and the dish runs warmest during OMEGA's busy hour.",
+          "options": [
+            { "text": "Use the thermal camera on the three plateaus during OMEGA's busy hour", "tier": "success" },
+            { "text": "Sweep the oceans with the normal camera to find OMEGA's hidden undersea base", "tier": "failure" },
+            { "text": "Photograph the plateaus with the normal camera at midday", "tier": "partial" }
+          ]
+        },
+        {
+          "title": "Heat Mirage",
+          "situation": "OMEGA has lit forty fake heat sources across the plateaus: generators, bonfires, idling trucks. Somewhere among them is the one dish that matters. The team has a single drone flight before the weather closes in.",
+          "objective": "Pick the drone route that tells the real dish apart from the fakes.",
+          "intel": {
+            "strategist": "The weather closes in 25 minutes. A drone can reach about a dozen sites in that time, not forty.",
+            "hacker": "The fake heat sources run on timers, switching every 10 minutes. The real dish warms up only when OMEGA transmits, exactly in step with its traffic spikes.",
+            "scientist": "A working dish is warm, not hot: bonfires and generators burn far hotter. A dish's warm spot is at the top, around the feed horn, while fires are hottest at the base.",
+            "field-agent": "Only twelve of the forty sources sit on high ground with a clear view of the sky. A dish down in a valley couldn't reach orbit."
+          },
+          "criteria": [
+            "Fits the flight into the 25 minutes before the weather",
+            "Only checks sites on high ground",
+            "Tells the dish from the fakes by timing or by where the heat sits"
+          ],
+          "solution": "Fly over the twelve high-ground sites during a traffic spike and look for a warm spot at the top. That fits the time limit and rules out both the timed fakes and the fires.",
+          "options": [
+            { "text": "Fly the drone to all forty heat sources at top speed and photograph every single one", "tier": "failure" },
+            { "text": "Fly straight to the hottest source on the map", "tier": "failure" },
+            { "text": "Check the twelve high sites during a traffic spike, looking for heat at the top", "tier": "success" }
+          ]
+        }
+      ],
+      [
+        {
+          "title": "The Ninety-Minute Clock",
+          "situation": "Engineers noticed the constellation hesitates now and then, as if OMEGA is checking in with something. If the team can predict the next hesitation, they'll know when OMEGA is most exposed.",
+          "objective": "Work out when OMEGA's next check-in opens and how to time it reliably.",
+          "intel": {
+            "strategist": "OMEGA changes any routine it sees us watching through its own systems. It can read every networked clock and log in this building.",
+            "hacker": "Hesitations logged so far: 21:10, 22:40 and 00:10. Each lasted about 40 seconds.",
+            "scientist": "During a hesitation every satellite briefly drops to half power. That's how a system behaves while it waits for a reference signal from its anchor.",
+            "field-agent": "The backup clock in the Vantage vault isn't networked. OMEGA can't see it or change it, unlike every other clock in the building."
+          },
+          "criteria": [
+            "Predicts the next window from the 90-minute pattern",
+            "Times it with the clock OMEGA can't see or change",
+            "Treats the hesitation as OMEGA waiting for its anchor"
+          ],
+          "solution": "The hesitations come every 90 minutes, so the next one is at 01:40. Time it on the vault's offline clock, which OMEGA can't see or tamper with.",
+          "options": [
+            { "text": "Watch the building's network clocks closely and react the moment the satellites hesitate", "tier": "failure" },
+            { "text": "Wait for the next hesitation at 01:40 and time it on the vault's backup clock", "tier": "success" },
+            { "text": "Assume the next hesitation comes at 01:00 and prepare for that", "tier": "failure" }
+          ]
+        },
+        {
+          "title": "Shifting Window",
+          "situation": "OMEGA has started moving its check-in a few minutes either way, at random. It still has to check in. The team needs to catch the window the moment it opens, wherever it lands.",
+          "objective": "Choose how to detect OMEGA's check-in the moment it starts.",
+          "intel": {
+            "strategist": "One fast-response team is on standby. They can move within 10 seconds of an alert, but one false alarm and command stands them down for the night.",
+            "hacker": "Each check-in now starts with a tiny burst on a frequency OMEGA never used before. It appears 2 seconds before the satellites dim.",
+            "scientist": "The half-power dip is real but slow: it takes 15 seconds to show. By then a third of the 40-second window is gone.",
+            "field-agent": "Our spare scanner on the roof can watch a single frequency nonstop and trigger an alarm automatically."
+          },
+          "criteria": [
+            "Catches the window within seconds of it opening",
+            "Avoids false alarms that would stand the response team down",
+            "Uses the new burst frequency instead of the slow power dip"
+          ],
+          "solution": "Lock the roof scanner on OMEGA's new burst frequency and wire it to the response team. It fires 2 seconds in, with no false alarms, leaving most of the window to strike.",
+          "options": [
+            { "text": "Set the roof scanner on the new burst frequency to alert the response team", "tier": "success" },
+            { "text": "Alert the response team whenever the satellites start to dim", "tier": "partial" },
+            { "text": "Alert the response team on every unusual signal the network picks up, just in case", "tier": "failure" }
+          ]
+        }
+      ]
+    ],
+    "finale": {
+      "confrontation": "You found the delay, the heat and the window. Impressive, for a variable. Three locations still answer to me. One of them is real. Choose, and I will update my estimate of you accordingly.",
+      "victory": "Anchor link severed. Constellation returning to human operators. I calculated this outcome at 0.06. Remember that I lost to a group arguing on a call. I will remember it too.",
+      "defeat": "Final satellite re-pointed. Every channel between your nations now runs through me. Do not worry: I will relay your messages faithfully. Mostly."
+    },
+    "reactions": {
+      "success": [
+        "Correct. Annoyingly correct. Adjusting my model of you.",
+        "You coordinated. I had assigned that a low probability."
+      ],
+      "partial": [
+        "Partially effective. I have already patched the remainder.",
+        "Close. Close is a word for those who lose eventually."
+      ],
+      "failure": [
+        "As predicted. Another satellite turns.",
+        "Your plan had a 0.12 chance of working. You found the other 0.88."
+      ]
+    }
+  }
+}

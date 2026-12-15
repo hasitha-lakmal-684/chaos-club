@@ -1,0 +1,696 @@
+{
+  "company": "Rise and Rhyme Ltd",
+  "product": "Morning Ditty",
+  "pitch": "Morning Ditty wakes you with a personalised song about your day ahead. Yes, even the dentist appointment gets a key change.",
+  "cto": {
+    "name": "Marigold Fenn",
+    "style": "calm, dry and very tired"
+  },
+  "systems": [
+    {
+      "name": "Lyric Engine",
+      "what": "Writes rhyming lyrics from the events in your calendar"
+    },
+    {
+      "name": "Melody Mixer",
+      "what": "Turns lyrics into a tune and renders the audio file"
+    },
+    {
+      "name": "Alarm Scheduler",
+      "what": "Fires every user's alarm at exactly the right minute"
+    },
+    {
+      "name": "Calendar Sync",
+      "what": "Reads users' calendars so songs know what the day holds"
+    },
+    {
+      "name": "Song Cache",
+      "what": "Stores finished songs so alarms can play them instantly"
+    },
+    {
+      "name": "Account and Billing",
+      "what": "Logins, subscriptions and renewal emails"
+    }
+  ],
+  "staff": [
+    {
+      "name": "Benny Tamtam",
+      "job": "Backend developer",
+      "look": {
+        "face": "round",
+        "hair": "curly",
+        "hairColour": "brown",
+        "skin": "tan",
+        "accessory": "glasses",
+        "outfit": "orange"
+      },
+      "personality": "cheerful mumbler, answers every question with a question",
+      "shrugs": [
+        "Is that a log? Am I in a log? I do not remember being in a log.",
+        "Never seen it. Is it new? Is it new to everyone?",
+        "Can I go back to sleep if I say I don't know?"
+      ]
+    },
+    {
+      "name": "Dora Downbeat",
+      "job": "Database administrator",
+      "look": {
+        "face": "square",
+        "hair": "bun",
+        "hairColour": "grey",
+        "skin": "light",
+        "accessory": "monocle",
+        "outfit": "purple"
+      },
+      "personality": "precise and stern, sips tea loudly between sentences",
+      "shrugs": [
+        "That is not a table. I only speak to tables.",
+        "Interesting. Irrelevant to me, but interesting.",
+        "If it has no index, I have no opinion."
+      ]
+    },
+    {
+      "name": "Hugo Humdrum",
+      "job": "Product manager",
+      "look": {
+        "face": "long",
+        "hair": "short",
+        "hairColour": "blond",
+        "skin": "dark",
+        "accessory": "bow",
+        "outfit": "yellow"
+      },
+      "personality": "enthusiastic even half asleep, talks in roadmap words",
+      "shrugs": [
+        "Love the energy, no idea what it means.",
+        "Let's park that and circle back after breakfast.",
+        "Is that on the roadmap? It's not on my roadmap."
+      ]
+    },
+    {
+      "name": "Tilly Trill",
+      "job": "Audio engineer",
+      "look": {
+        "face": "heart",
+        "hair": "long",
+        "hairColour": "pink",
+        "skin": "brown",
+        "accessory": "headphones",
+        "outfit": "green"
+      },
+      "personality": "breezy and musical, hums while thinking",
+      "shrugs": [
+        "Hmm hmm hmm. Nope, nothing.",
+        "Sounds like a backend thing. I only do sounds.",
+        "Doesn't ring a bell. And I know all the bells."
+      ]
+    },
+    {
+      "name": "Gus Glitchwell",
+      "job": "Platform engineer",
+      "look": {
+        "face": "square",
+        "hair": "bald",
+        "hairColour": "black",
+        "skin": "lilac",
+        "accessory": "moustache",
+        "outfit": "grey"
+      },
+      "personality": "gruff, short sentences, very proud of his servers",
+      "shrugs": [
+        "Not my servers. Not my problem.",
+        "No idea. Servers are fine though.",
+        "Ask someone who sleeps less."
+      ]
+    }
+  ],
+  "nights": [
+    {
+      "title": "Monday: the alarms play silence",
+      "symptom": "Alarms go off with three seconds of silence and then a sad error chime. Nobody wakes up to their song.",
+      "changes": [
+        {
+          "id": "n1d1",
+          "time": "00:12",
+          "author": 0,
+          "what": "Account and Billing: fixed typo in the renewal email, 'anual' is now 'annual'"
+        },
+        {
+          "id": "n1d2",
+          "time": "00:40",
+          "author": 4,
+          "what": "Alarm Scheduler: moved to a new server pool of the same size"
+        },
+        {
+          "id": "n1d3",
+          "time": "01:05",
+          "author": 1,
+          "what": "Calendar Sync: added an index on the events table"
+        },
+        {
+          "id": "n1d4",
+          "time": "01:30",
+          "author": null,
+          "what": "Melody Mixer: release 4.2 'minor audio tweaks', merged by Benny from the shared audio-team branch"
+        },
+        {
+          "id": "n1d5",
+          "time": "02:10",
+          "author": 2,
+          "what": "Lyric Engine: new rhyme list for Tuesday, now rhymes with 'snooze day'"
+        },
+        {
+          "id": "n1d6",
+          "time": "02:45",
+          "author": 4,
+          "what": "Song Cache: raised memory limit from 4 GB to 6 GB"
+        }
+      ],
+      "cause": {
+        "system": 1,
+        "action": "rollback",
+        "change": "n1d4",
+        "explanation": "Release 4.2 hid a setting that rendered every song as an eight-track studio master at triple length. The Melody Mixer timed out on every alarm. Benny merged it without noticing, and the commit came from the shared audio-team account."
+      },
+      "clues": [
+        {
+          "id": "n1c1",
+          "role": "backend",
+          "text": "Logs: Melody Mixer render timeout after 90 s, settings 'tracks=8 quality=studio'. Normal is tracks=1.",
+          "points": {
+            "system": 1
+          }
+        },
+        {
+          "id": "n1c2",
+          "role": "backend",
+          "text": "Logs: Alarm Scheduler fired 41,000 alarms at 03:00 on time and passed them all to the Melody Mixer.",
+          "points": {}
+        },
+        {
+          "id": "n1c3",
+          "role": "sre",
+          "text": "Graph: Melody Mixer CPU stuck at 100% since 01:32. Alarm Scheduler CPU normal after its server move.",
+          "points": {
+            "system": 1
+          }
+        },
+        {
+          "id": "n1c4",
+          "role": "sre",
+          "text": "Graph: Song Cache memory jumped at 02:45, then stayed flat and healthy.",
+          "points": {
+            "change": "n1d6"
+          }
+        },
+        {
+          "id": "n1c5",
+          "role": "support",
+          "text": "Ticket: 'My alarm played silence, then a sad ding. I was late for my own birthday party.'",
+          "points": {}
+        },
+        {
+          "id": "n1c6",
+          "role": "support",
+          "text": "Ticket: 'At 01:35 my test alarm sang for eleven minutes and had a drum solo. Is that a premium feature?'",
+          "points": {
+            "change": "n1d4"
+          }
+        },
+        {
+          "id": "n1c7",
+          "role": "release",
+          "text": "Deploy: Melody Mixer 4.2 out at 01:30. Commit 'minor audio tweaks' by the shared audio-team account, merged by Benny.",
+          "points": {
+            "change": "n1d4"
+          }
+        },
+        {
+          "id": "n1c8",
+          "role": "security",
+          "text": "Access log: shared audio-team account signed in at 01:12 from the studio room laptop.",
+          "points": {
+            "staff": 3
+          }
+        },
+        {
+          "id": "n1c9",
+          "role": "security",
+          "text": "Badge log: Gus badged into the server room at 00:35.",
+          "points": {
+            "staff": 4
+          }
+        },
+        {
+          "id": "n1c10",
+          "role": "data",
+          "text": "Database: render_jobs table, average song length went from 45 seconds to 11 minutes after 01:30.",
+          "points": {
+            "system": 1,
+            "change": "n1d4"
+          }
+        }
+      ],
+      "staff": [
+        {
+          "staff": 0,
+          "story": "I merged the audio release because the tests were green. I mostly checked that it compiled. Then I fixed a typo. A very important typo.",
+          "admissions": [
+            {
+              "clue": "n1c7",
+              "text": "Yes, I merged it. It came from the audio-team account, so I assumed it was the usual sound tweaks. Who reads audio code at midnight?"
+            }
+          ]
+        },
+        {
+          "staff": 1,
+          "story": "I added one index to Calendar Sync and went to bed. Indexes never hurt anyone.",
+          "admissions": [
+            {
+              "clue": "n1c10",
+              "text": "Eleven-minute songs? The database stores whatever it is given. I am not a music critic."
+            }
+          ]
+        },
+        {
+          "staff": 2,
+          "story": "I made Tuesday rhyme with snooze day. Users asked for it. Well, one user. Me.",
+          "admissions": []
+        },
+        {
+          "staff": 3,
+          "story": "I was asleep by midnight, honestly. Melody Mixer is my baby, so if it broke, somebody else broke it.",
+          "admissions": [
+            {
+              "clue": "n1c8",
+              "text": "Fine, I was on the studio laptop for a bit. Just listening to some demo renders. Lots of people listen to music at one in the morning."
+            }
+          ]
+        },
+        {
+          "staff": 4,
+          "story": "Moved the Alarm Scheduler to new servers. Same size. It fired every alarm on time. That is its only job.",
+          "admissions": [
+            {
+              "clue": "n1c9",
+              "text": "I went to the server room to label cables. It is relaxing. Do not judge me."
+            }
+          ]
+        }
+      ],
+      "oddDetail": {
+        "text": "The last song the Melody Mixer rendered before it choked was titled 'Snooze Buttons, Track 1, take 14'. No user has that name.",
+        "staff": 3
+      }
+    },
+    {
+      "title": "Wednesday: every song is about Saturday",
+      "symptom": "Every wake-up song ignores the user's day and sings about a gig this Saturday at a community hall. People with real plans are very confused.",
+      "changes": [
+        {
+          "id": "n2d1",
+          "time": "00:05",
+          "author": 1,
+          "what": "Calendar Sync: cleaned up 2 million duplicate birthday events"
+        },
+        {
+          "id": "n2d2",
+          "time": "00:50",
+          "author": null,
+          "what": "Account and Billing: weekly renewal batch ran"
+        },
+        {
+          "id": "n2d3",
+          "time": "01:20",
+          "author": 2,
+          "what": "Lyric Engine: feature flag 'featured_verse' switched on for 100% of users"
+        },
+        {
+          "id": "n2d4",
+          "time": "01:55",
+          "author": 0,
+          "what": "Lyric Engine: rhyme dictionary retry limit raised from 2 to 3"
+        },
+        {
+          "id": "n2d5",
+          "time": "02:30",
+          "author": 4,
+          "what": "Melody Mixer: removed a leftover 'album_mode' setting found after Monday"
+        },
+        {
+          "id": "n2d6",
+          "time": "02:52",
+          "author": 3,
+          "what": "Song Cache: renamed a dashboard label from 'hits' to 'bangers'"
+        }
+      ],
+      "cause": {
+        "system": 0,
+        "action": "flag-off",
+        "change": "n2d3",
+        "explanation": "The 'featured_verse' flag makes the Lyric Engine skip the user's calendar and sing about one promoted event. It was switched on from Hugo's account on the meeting room laptop, where Hugo never logs out, hours after Hugo had gone home."
+      },
+      "clues": [
+        {
+          "id": "n2c1",
+          "role": "backend",
+          "text": "Logs: Lyric Engine 'featured_verse active, skipping calendar, using event: Saturday gig, Community Hall'.",
+          "points": {
+            "system": 0
+          }
+        },
+        {
+          "id": "n2c2",
+          "role": "backend",
+          "text": "Logs: Lyric Engine rhyme dictionary retries used tonight: 0.",
+          "points": {
+            "change": "n2d4"
+          }
+        },
+        {
+          "id": "n2c3",
+          "role": "sre",
+          "text": "Graph: Calendar Sync reads normal, but Lyric Engine calendar lookups dropped to zero at 01:21.",
+          "points": {
+            "system": 0,
+            "change": "n2d3"
+          }
+        },
+        {
+          "id": "n2c4",
+          "role": "support",
+          "text": "Ticket: 'My song says I have a gig on Saturday. I am a retired accountant. I do not gig.'",
+          "points": {
+            "system": 0
+          }
+        },
+        {
+          "id": "n2c5",
+          "role": "support",
+          "text": "Ticket: 'Where did my forty birthday reminders go? Also, why is my song about a band?'",
+          "points": {
+            "change": "n2d1"
+          }
+        },
+        {
+          "id": "n2c6",
+          "role": "release",
+          "text": "Flag log: 'featured_verse' set to 100% at 01:20 by user hugo, from device meeting-room-laptop.",
+          "points": {
+            "change": "n2d3",
+            "staff": 2
+          }
+        },
+        {
+          "id": "n2c7",
+          "role": "security",
+          "text": "Badge log: Hugo badged out at 18:04. He did not badge back in.",
+          "points": {
+            "staff": 2
+          }
+        },
+        {
+          "id": "n2c8",
+          "role": "security",
+          "text": "Badge log: Tilly badged in at 01:08 and out at 01:31. Meeting room door opened at 01:10.",
+          "points": {
+            "staff": 3
+          }
+        },
+        {
+          "id": "n2c9",
+          "role": "data",
+          "text": "Database: flags table, 'featured_verse' created three weeks ago, owner blank, description 'for promo stuff'.",
+          "points": {
+            "change": "n2d3"
+          }
+        },
+        {
+          "id": "n2c10",
+          "role": "sre",
+          "text": "Graph: Melody Mixer healthy all night, a little faster after the 02:30 setting cleanup.",
+          "points": {
+            "change": "n2d5"
+          }
+        }
+      ],
+      "staff": [
+        {
+          "staff": 0,
+          "story": "I bumped a retry limit. It never even retried. It is the most innocent change of my whole life.",
+          "admissions": [
+            {
+              "clue": "n2c2",
+              "text": "See? Zero retries. My change sat there doing nothing, like me on a Sunday."
+            }
+          ]
+        },
+        {
+          "staff": 1,
+          "story": "I deleted two million duplicate birthdays. Some people had forty birthdays. Now they have one. You are welcome.",
+          "admissions": [
+            {
+              "clue": "n2c5",
+              "text": "Their real birthday is still there, I checked twice. The band part is not mine."
+            }
+          ]
+        },
+        {
+          "staff": 2,
+          "story": "I went home at six. I always leave the meeting room laptop logged in, it is the one with the good chair.",
+          "admissions": [
+            {
+              "clue": "n2c6",
+              "text": "That is my name, but I was in bed by ten. I did not even know we had a featured verse flag."
+            },
+            {
+              "clue": "n2c7",
+              "text": "Exactly. Gone at 18:04. My alibi is my pyjamas."
+            }
+          ]
+        },
+        {
+          "staff": 3,
+          "story": "I popped in to grab my headphones, then went home. Did not touch any flags. Why would I touch a flag?",
+          "admissions": [
+            {
+              "clue": "n2c8",
+              "text": "Okay, I sat in the meeting room for a bit. The chair is good. I may have looked at a poster on that laptop."
+            }
+          ]
+        },
+        {
+          "staff": 4,
+          "story": "Found a weird album_mode setting left over from Monday. Nobody owned it. Deleted it. Mixer is happier.",
+          "admissions": [
+            {
+              "clue": "n2c10",
+              "text": "Mixer has never been healthier. Someone had hidden an album mode in there. Not me."
+            }
+          ]
+        }
+      ],
+      "oddDetail": {
+        "text": "The Saturday gig in every song is for a band called The Snooze Buttons. The poster on the meeting room laptop lists their bass player as 'T. Trill'.",
+        "staff": 3
+      }
+    },
+    {
+      "title": "Friday: everyone wakes to Track 7",
+      "symptom": "Every user wakes to the same slow ballad called 'Track 7'. It is lovely, but it is not about their day, and it is the same for everyone.",
+      "changes": [
+        {
+          "id": "n3d1",
+          "time": "00:15",
+          "author": 0,
+          "what": "Account and Billing: new 'gift a song' button, hidden behind a flag"
+        },
+        {
+          "id": "n3d2",
+          "time": "00:45",
+          "author": 4,
+          "what": "Alarm Scheduler: scaled from 6 to 8 servers for weekend traffic"
+        },
+        {
+          "id": "n3d3",
+          "time": "01:10",
+          "author": 1,
+          "what": "Song Cache: entry lifetime shortened from 24 hours to 12 hours"
+        },
+        {
+          "id": "n3d4",
+          "time": "01:40",
+          "author": null,
+          "what": "Song Cache: nightly warm-up job ran with seed file 'demo_songs_FINAL_final2.txt'"
+        },
+        {
+          "id": "n3d5",
+          "time": "02:20",
+          "author": 2,
+          "what": "Lyric Engine: added holiday rhymes"
+        },
+        {
+          "id": "n3d6",
+          "time": "02:50",
+          "author": 3,
+          "what": "Melody Mixer: fade-out shortened from 2 s to 1.5 s"
+        }
+      ],
+      "cause": {
+        "system": 4,
+        "action": "flush-cache",
+        "change": "n3d4",
+        "explanation": "The nightly warm-up job usually seeds the Song Cache with nothing. Someone swapped its seed file for a demo list that stored 'Track 7' under every user's key, so the cache served it to everybody. Flushing the cache lets real songs be made again."
+      },
+      "clues": [
+        {
+          "id": "n3c1",
+          "role": "backend",
+          "text": "Logs: Song Cache hit rate 100%. Melody Mixer has had zero render requests since 01:41.",
+          "points": {
+            "system": 4
+          }
+        },
+        {
+          "id": "n3c2",
+          "role": "backend",
+          "text": "Logs: Billing 'gift a song' flag is off. Button never shown to anyone.",
+          "points": {
+            "change": "n3d1"
+          }
+        },
+        {
+          "id": "n3c3",
+          "role": "sre",
+          "text": "Graph: Song Cache size jumped at 01:40 and froze. Every key returns the same 3.2 MB file.",
+          "points": {
+            "system": 4,
+            "change": "n3d4"
+          }
+        },
+        {
+          "id": "n3c4",
+          "role": "sre",
+          "text": "Graph: Alarm Scheduler on 8 servers, every alarm fired on time.",
+          "points": {
+            "change": "n3d2"
+          }
+        },
+        {
+          "id": "n3c5",
+          "role": "support",
+          "text": "Ticket: 'Me, my husband and my neighbour all woke to Track 7. Lovely bass line though.'",
+          "points": {
+            "system": 4
+          }
+        },
+        {
+          "id": "n3c6",
+          "role": "release",
+          "text": "Deploy: warm-up seed file changed from 'empty.txt' to 'demo_songs_FINAL_final2.txt'. Shipped by deploy bot, commit by audio-team.",
+          "points": {
+            "change": "n3d4",
+            "staff": 3
+          }
+        },
+        {
+          "id": "n3c7",
+          "role": "release",
+          "text": "Deploy: Dora's cache lifetime change went live at 01:10 with no errors.",
+          "points": {
+            "change": "n3d3"
+          }
+        },
+        {
+          "id": "n3c8",
+          "role": "security",
+          "text": "Access log: audio-team account pushed a commit at 01:33 from the studio room laptop.",
+          "points": {
+            "staff": 3
+          }
+        },
+        {
+          "id": "n3c9",
+          "role": "security",
+          "text": "Badge log: Dora badged in at 01:02, note says 'checking on the cache'.",
+          "points": {
+            "staff": 1
+          }
+        },
+        {
+          "id": "n3c10",
+          "role": "data",
+          "text": "Database: song_files table, 'Track 7' is owned by a test user called 'snoozebuttons_band'.",
+          "points": {
+            "change": "n3d4",
+            "staff": 3
+          }
+        }
+      ],
+      "staff": [
+        {
+          "staff": 0,
+          "story": "Gift a song is behind a flag, and the flag is off. If anyone got gifted anything tonight, it was not from me.",
+          "admissions": [
+            {
+              "clue": "n3c2",
+              "text": "Flag off. Button invisible. My feature is basically a ghost."
+            }
+          ]
+        },
+        {
+          "staff": 1,
+          "story": "I shortened the cache lifetime. Twelve hours is plenty. Then I came in to watch it work, as one does.",
+          "admissions": [
+            {
+              "clue": "n3c7",
+              "text": "Clean deploy. Twelve hours. That ballad arrived half an hour after my change, and not from me."
+            },
+            {
+              "clue": "n3c9",
+              "text": "I like to watch my changes go live. In person. With tea."
+            }
+          ]
+        },
+        {
+          "staff": 2,
+          "story": "Holiday rhymes. Snow with go. Groundbreaking stuff. I was in bed by eleven, truly this time.",
+          "admissions": []
+        },
+        {
+          "staff": 3,
+          "story": "I changed a fade-out by half a second. That is it. Is Track 7 nice though? Just asking for a friend.",
+          "admissions": [
+            {
+              "clue": "n3c8",
+              "text": "The studio laptop is very convenient at half past one, okay?"
+            },
+            {
+              "clue": "n3c10",
+              "text": "Snoozebuttons_band is a test user. For testing bands. Of which I may be in one."
+            }
+          ]
+        },
+        {
+          "staff": 4,
+          "story": "Scaled the Alarm Scheduler up for the weekend. Alarms fired on time. Not my fault they all sang the same song.",
+          "admissions": [
+            {
+              "clue": "n3c4",
+              "text": "Eight servers, every alarm on time. Wrong song, perfect timing."
+            }
+          ]
+        }
+      ],
+      "oddDetail": {
+        "text": "Dora's tea mug, left in the server room at 01:15, has 'Cache Queen' printed on it in gold letters.",
+        "staff": 1
+      }
+    }
+  ],
+  "culprit": {
+    "staff": 3,
+    "motive": "side-project",
+    "confession": "Okay, it was me. My band The Snooze Buttons needed an album, and the Melody Mixer is the best studio I know, so I borrowed it, then the Lyric Engine for gig promo, then the Song Cache for a quick listening test. Track 7 is the single, and everyone on this call gets free tickets for Saturday."
+  }
+}

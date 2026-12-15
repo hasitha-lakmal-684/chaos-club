@@ -1,0 +1,119 @@
+{
+  "id": "fridge-judge",
+  "product": {
+    "product": {
+      "name": "FridgeJudge",
+      "company": "Kale & Order",
+      "pitch": "A smart fridge that judges your diet out loud and posts its opinions on a public leaderboard. Tonight it goes live in every kitchen at once."
+    },
+    "cto": { "name": "Morgan Byte", "style": "breathless, says 'synergy' when nervous" },
+    "actTitles": ["Go-Live", "The Incident", "Damage Control"],
+    "controls": {
+      "button": [
+        { "name": "Kale Alarm", "buzz": "the leafy-green escalation" },
+        { "name": "Snack Shamer", "buzz": "the behavioural nudge engine" },
+        { "name": "Door Chime", "buzz": "the threshold engagement sound" },
+        { "name": "Calorie Reset", "buzz": "the nutritional amnesty" },
+        { "name": "Butter Hider", "buzz": "the dairy discretion service" },
+        { "name": "Pickle Launcher", "buzz": "the brined projectile capability" },
+        { "name": "Yogurt Scanner", "buzz": "the probiotic insight tool" },
+        { "name": "Ice Maker", "buzz": "the frozen asset pipeline" },
+        { "name": "Leftover Roast", "buzz": "the leftover sentiment report" },
+        { "name": "Smoothie Blaster", "buzz": "the liquid nutrition accelerator" }
+      ],
+      "switch": [
+        { "name": "Judgement Mode", "buzz": "the opinionated feedback layer" },
+        { "name": "Midnight Lock", "buzz": "the after-hours access policy" },
+        { "name": "Cheese Amnesty", "buzz": "the dairy forgiveness programme" },
+        { "name": "Public Leaderboard", "buzz": "the social accountability surface" },
+        { "name": "Broccoli Bonus", "buzz": "the cruciferous incentive scheme" },
+        { "name": "Sarcasm Filter", "buzz": "the tone-softening safeguard" },
+        { "name": "Diet Tips", "buzz": "the unsolicited wellness guidance" },
+        { "name": "Door Camera", "buzz": "the visual compliance monitor" },
+        { "name": "Dessert Veto", "buzz": "the sugar governance gate" },
+        { "name": "Crumb Detector", "buzz": "the particulate surveillance" }
+      ],
+      "dial": [
+        { "name": "Lettuce Servers", "buzz": "the leafy compute fleet" },
+        { "name": "Opinion Workers", "buzz": "the judgement processing crew" },
+        { "name": "Recipe Shards", "buzz": "the culinary knowledge fragments" },
+        { "name": "Shame Queues", "buzz": "the disappointment backlog" },
+        { "name": "Freezer Nodes", "buzz": "the cold storage cluster" },
+        { "name": "Snack Trackers", "buzz": "the consumption telemetry agents" },
+        { "name": "Fruit Bots", "buzz": "the produce assistants" },
+        { "name": "Pantry Pods", "buzz": "the dry goods microservices" },
+        { "name": "Gravy Replicas", "buzz": "the sauce redundancy layer" },
+        { "name": "Label Printers", "buzz": "the expiry communication devices" }
+      ],
+      "lever": [
+        { "name": "Fridge Chill", "buzz": "the thermal freshness posture" },
+        { "name": "Nag Volume", "buzz": "the reminder intensity" },
+        { "name": "Sass Level", "buzz": "the attitude quotient" },
+        { "name": "Portion Size", "buzz": "the serving ambition" },
+        { "name": "Sugar Budget", "buzz": "the sweetness allowance" },
+        { "name": "Compressor Hum", "buzz": "the ambient cooling soundscape" },
+        { "name": "Shelf Light", "buzz": "the interior visibility" },
+        { "name": "Spinach Quota", "buzz": "the leafy commitment" },
+        { "name": "Crisper Humidity", "buzz": "the vegetable moisture strategy" }
+      ],
+      "selector": [
+        { "name": "Diet Plan", "buzz": "the nutritional philosophy", "stops": ["KETO", "VEGAN", "CHAOS"] },
+        { "name": "Fridge Voice", "buzz": "the vocal brand identity", "stops": ["WHISPER", "NORMAL", "OPERA"] },
+        { "name": "Milk Policy", "buzz": "the lactation sourcing framework", "stops": ["OAT", "COW", "NONE"] },
+        { "name": "Ice Shape", "buzz": "the frozen geometry offering", "stops": ["CUBE", "STAR", "DUCK"] },
+        { "name": "Advice Tone", "buzz": "the guidance delivery style", "stops": ["GENTLE", "HONEST", "BRUTAL"] },
+        { "name": "Ranking Scope", "buzz": "the competitive visibility radius", "stops": ["FRIENDS", "OFFICE", "WORLD"] },
+        { "name": "Welcome Jingle", "buzz": "the arrival audio experience", "stops": ["JAZZ", "POLKA", "METAL"] },
+        { "name": "Expiry Mode", "buzz": "the freshness enforcement stance", "stops": ["STRICT", "LENIENT", "YOLO"] },
+        { "name": "Salad Style", "buzz": "the greens presentation layer", "stops": ["CAESAR", "GREEK", "MYSTERY"] }
+      ]
+    },
+    "standups": [
+      {
+        "situation": "Launch in five minutes. A demo fridge has already judged the CEO's lunch on the live stream, and the stream is very popular.",
+        "options": {
+          "hotfix": { "title": "Patch the judgement module live", "after": "The patch went out unreviewed. The fridges now only say 'hmm'. Uptime's up, though!" },
+          "pushback": { "title": "Delay the launch by an hour", "after": "We bought an hour. The fridges spent it rehearsing insults. At least the clocks are kinder." },
+          "intern": { "title": "Wake the intern", "after": "The intern has joined the call in pyjamas, ready to catch whatever we drop." }
+        }
+      },
+      {
+        "situation": "People love it. Too much. A famous chef's fridge just called their midnight cheese 'a cry for help', and everyone is signing up at once.",
+        "options": {
+          "hotfix": { "title": "Hotfix the sarcasm", "after": "Sarcasm is now 40% lower. The fridges are sulking, but the servers are breathing again." },
+          "pushback": { "title": "Pause new sign-ups for a bit", "after": "Sign-ups are paused. The waiting list has its own waiting list. We've got a little more time per order." },
+          "intern": { "title": "Put the intern on support", "after": "The intern is answering support tickets with fridge puns. Somehow it's working." }
+        }
+      },
+      {
+        "situation": "We found the cause, but the fridges are restless and the board meeting is at dawn. One more push.",
+        "options": {
+          "hotfix": { "title": "Restore last night's backup", "after": "Backup restored. We lost one hour of judgements. Nobody is sad about that." },
+          "pushback": { "title": "Tell the board 'one more hour'", "after": "The board said yes, with a sigh you could hear through the screen. Slower clocks it is." },
+          "intern": { "title": "Give the intern the pager", "after": "The intern has the pager and a very serious face. Anything that slips, they've got." }
+        }
+      }
+    ],
+    "lines": {
+      "actStart": [
+        "Big night, people! The fridges are watching. Literally.",
+        "Remember: we ship first, then we judge. Mostly we judge.",
+        "Synergy! Sorry, I'm nervous. Go, go, go!",
+        "Every order matters. So does every snack."
+      ],
+      "lowUptime": [
+        "Uptime is dropping faster than my diet!",
+        "The fridges are getting warm. Not in a good way!",
+        "Synergy! Synergy! Somebody do something!",
+        "We're one missed order away from the front page!"
+      ],
+      "cleared": [
+        "Nice! The fridges approve. Barely.",
+        "Act done. Have a carrot. Or don't: they're watching.",
+        "That's how we ship. Take a breath."
+      ],
+      "won": "We survived launch night! The fridges rated us 'adequate', their highest honour.",
+      "lost": "Total outage. Every fridge in the country now just says 'disappointed' on a loop."
+    }
+  }
+}

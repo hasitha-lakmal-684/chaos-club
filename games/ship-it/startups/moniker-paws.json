@@ -1,0 +1,458 @@
+{
+  "company": "Moniker Paws",
+  "product": "Pawtograph",
+  "pitch": "Tell us three facts about your pet and our very serious algorithm gives it a dignified name. It arrives on a gold-foil certificate that is too fancy for your fridge.",
+  "rival": {
+    "name": "Label Labs",
+    "product": "A sticker printer that writes DOG on your dog, and CAT on everything else"
+  },
+  "customer": {
+    "name": "Mrs Crumpet-Hale",
+    "about": "Owns forty-one cats, all currently called Kitty, and wants a certificate for each one by Tuesday."
+  },
+  "investors": [
+    {
+      "name": "Barnaby Quillfeather",
+      "firm": "Velvet Leash Ventures",
+      "style": "grand, theatrical, adores big numbers",
+      "look": {
+        "face": "round",
+        "hair": "curly",
+        "hairColour": "grey",
+        "skin": "tan",
+        "accessory": "monocle",
+        "outfit": "purple"
+      },
+      "ask": "users",
+      "visit": "Darlings! I adore a certificate, but what I adore more is a crowd. Show me pet owners queuing round the block to have their hamsters christened. Users, users, users!",
+      "pleased": "Magnificent! So many named pets! I shall name my next yacht after your growth chart.",
+      "disappointed": "Hmm. I count more certificates on your office wall than people using your app. Most unglamorous."
+    },
+    {
+      "name": "Dr Ottoline Sprocket",
+      "firm": "Grindstone Capital",
+      "style": "brisk, precise, speaks in checklists",
+      "look": {
+        "face": "long",
+        "hair": "bun",
+        "hairColour": "black",
+        "skin": "dark",
+        "accessory": "glasses",
+        "outfit": "grey"
+      },
+      "ask": "bugs",
+      "visit": "I have read your bug tracker. Twice. Before Demo Day I expect it to be short and boring. No more goldfish named NULL, please.",
+      "pleased": "Item one: stable. Item two: tidy. Item three: I am, cautiously, impressed. Proceed.",
+      "disappointed": "My parrot was just certified as Undefined Undefined the Third. That is not a name. That is a bug report."
+    }
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "kind": "feature",
+      "title": "Gold-foil certificate PDF",
+      "blurb": "Every name deserves a frame-worthy document with a wax seal that is just a picture of a wax seal.",
+      "shortcut": {
+        "skip": "Only test the layout on A4 paper",
+        "bite": "Customers printing on letter paper find their pet's name cut off, so a whole batch of tortoises are now officially called Sir Reginald Bott."
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "feature",
+      "title": "Three-question name quiz",
+      "blurb": "Is your pet fluffy, sneaky or majestic? The quiz knows exactly what to do with that.",
+      "shortcut": {
+        "skip": "Don't handle pets that are fluffy AND sneaky",
+        "bite": "Anyone ticking two boxes crashes the quiz, and every sneaky fluffy cat in the land is named Error Mittens."
+      }
+    },
+    {
+      "id": "c3",
+      "kind": "feature",
+      "title": "Royal title generator",
+      "blurb": "Upgrade Biscuit to Her Grace Duchess Biscuit of the Sofa for a small fee.",
+      "shortcut": {
+        "skip": "No limit on how many titles one pet can stack",
+        "bite": "A guinea pig ends up with a name so long the certificate runs onto a second page, then a third, then the printer gives up."
+      }
+    },
+    {
+      "id": "c4",
+      "kind": "feature",
+      "title": "Name pronunciation audio",
+      "blurb": "A soothing voice says your pet's new name so you can shout it correctly across the park.",
+      "shortcut": {
+        "skip": "Use a robot voice instead of recording real audio",
+        "bite": "The robot voice pronounces Pickle as Pick-LAY with great confidence, and now half the town's dogs only answer to Pick-LAY."
+      }
+    },
+    {
+      "id": "c5",
+      "kind": "feature",
+      "title": "Litter batch naming",
+      "blurb": "Seven puppies, seven matching names, one heroic button.",
+      "shortcut": {
+        "skip": "Don't check that names in a batch are different",
+        "bite": "A family of nine kittens all receive the name Gerald, and the owner can no longer tell which Gerald ate the plant."
+      }
+    },
+    {
+      "id": "c6",
+      "kind": "feature",
+      "title": "Name regret refund button",
+      "blurb": "Not feeling Professor Wobbles? Swap it within thirty days, no questions, a few sighs.",
+      "shortcut": {
+        "skip": "No limit on how many times you can swap",
+        "bite": "One goldfish has been renamed four hundred times this month and the server has started calling it Fish, out of exhaustion."
+      }
+    },
+    {
+      "id": "c7",
+      "kind": "feature",
+      "title": "Pet photo upload",
+      "blurb": "Upload a photo so the algorithm can judge your pet's vibe properly.",
+      "shortcut": {
+        "skip": "Don't check that the photo is actually of a pet",
+        "bite": "Someone uploads a photo of a sofa cushion and it gets named Lord Plumpington with a certificate. They are delighted. Accounting is not."
+      }
+    },
+    {
+      "id": "c8",
+      "kind": "feature",
+      "title": "Name family tree",
+      "blurb": "Link your pets together so Mittens Junior knows who Mittens Senior was.",
+      "shortcut": {
+        "skip": "Don't stop a pet being its own grandparent",
+        "bite": "A hamster family tree loops back on itself and the page scrolls forever, which Mrs Crumpet-Hale calls very spiritual."
+      }
+    },
+    {
+      "id": "c9",
+      "kind": "feature",
+      "title": "Nickname suggestions",
+      "blurb": "For when Archduke Fluffington is too long to shout at dinner time.",
+      "shortcut": {
+        "skip": "Don't filter out silly nickname combinations",
+        "bite": "The nickname engine shortens Barnaby Quillfeather's poodle to Bark, then Bar, then B, and he takes it quite personally."
+      }
+    },
+    {
+      "id": "c10",
+      "kind": "feature",
+      "title": "Seasonal name packs",
+      "blurb": "Spooky names in autumn, sparkly names in winter, sneezy names in spring.",
+      "shortcut": {
+        "skip": "Don't switch packs off when the season ends",
+        "bite": "It is midsummer and every new pet is still being named Frosty Snowpaw, and the beach lifeguards are confused."
+      }
+    },
+    {
+      "id": "c11",
+      "kind": "fix",
+      "title": "Stop naming goldfish NULL",
+      "blurb": "Blank form fields keep producing goldfish with very existential names.",
+      "shortcut": {
+        "skip": "Replace NULL with Fish instead of fixing the cause",
+        "bite": "The shortcut also catches every field, so a whole order of certificates reads Fish Fish, Owner: Fish, Date: Fish."
+      }
+    },
+    {
+      "id": "c12",
+      "kind": "fix",
+      "title": "Certificate spelling checker",
+      "blurb": "Sir Whiskers deserves better than Sir Whiksers.",
+      "shortcut": {
+        "skip": "Use a list of ten words instead of a real dictionary",
+        "bite": "The checker now corrects every unknown name to Whiskers, including a horse, two lizards and the founders' own business cards."
+      }
+    },
+    {
+      "id": "c13",
+      "kind": "fix",
+      "title": "Fix duplicate charges",
+      "blurb": "Some customers paid three times for one certificate. They noticed.",
+      "shortcut": {
+        "skip": "Refund by hand instead of fixing checkout",
+        "bite": "The manual refund spreadsheet grows a mind of its own and accidentally refunds Mrs Crumpet-Hale for all forty-one cats twice."
+      }
+    },
+    {
+      "id": "c14",
+      "kind": "fix",
+      "title": "Mobile quiz buttons too tiny",
+      "blurb": "On phones the Majestic button is the size of a flea.",
+      "shortcut": {
+        "skip": "Only test on phones the size of a dinner plate",
+        "bite": "On small phones the buttons now overlap, so everyone who taps Majestic gets Grumpy instead, and the reviews are very grumpy too."
+      }
+    },
+    {
+      "id": "c15",
+      "kind": "fix",
+      "title": "Emails landing in spam",
+      "blurb": "Certificates are being delivered straight to the folder nobody opens.",
+      "shortcut": {
+        "skip": "Add exclamation marks instead of setting up email properly",
+        "bite": "The extra-excited subject line YOUR PET IS NAMED!!! trips every filter, and now even the founders' mums cannot receive their emails."
+      }
+    },
+    {
+      "id": "c16",
+      "kind": "fix",
+      "title": "Timezone birthday bug",
+      "blurb": "Pets are getting their naming anniversary card a day early, and they know.",
+      "shortcut": {
+        "skip": "Add one hour everywhere instead of learning timezones",
+        "bite": "After the clocks change, every anniversary card arrives two days late, and a very punctual parrot files a complaint."
+      }
+    },
+    {
+      "id": "c17",
+      "kind": "refactor",
+      "title": "Untangle the name database",
+      "blurb": "Names, pets and owners currently live in one enormous spreadsheet tab called FINAL2."
+    },
+    {
+      "id": "c18",
+      "kind": "refactor",
+      "title": "Split the certificate engine",
+      "blurb": "Separate the bit that picks names from the bit that draws swirly borders."
+    },
+    {
+      "id": "c19",
+      "kind": "refactor",
+      "title": "Write the missing tests",
+      "blurb": "There is one test. It checks that true is true. It passes."
+    },
+    {
+      "id": "c20",
+      "kind": "refactor",
+      "title": "Retire the legacy name list",
+      "blurb": "The original name list was typed by a founder at 2am and contains Doggo forty times."
+    },
+    {
+      "id": "c21",
+      "kind": "refactor",
+      "title": "Rename all the variables",
+      "blurb": "Ironic, for a naming company, that every variable is called thing."
+    },
+    {
+      "id": "c22",
+      "kind": "team",
+      "title": "Office pet day",
+      "blurb": "Everyone brings a pet. Everyone's pet gets a free certificate. Nobody gets work done, happily."
+    },
+    {
+      "id": "c23",
+      "kind": "team",
+      "title": "Proper chairs",
+      "blurb": "Replacing the beanbags that slowly swallow anyone who sits on them."
+    },
+    {
+      "id": "c24",
+      "kind": "team",
+      "title": "Founders' quiz night",
+      "blurb": "A team quiz where every answer is somehow a pet name. Prizes are certificates, obviously."
+    },
+    {
+      "id": "c25",
+      "kind": "sales",
+      "title": "Pet shop partnership",
+      "blurb": "Every hamster sold at the local pet shop comes with a free naming voucher.",
+      "shortcut": {
+        "skip": "Sign the partnership contract without reading it",
+        "bite": "The contract promised a certificate for every pet ever sold there since opening day, including a long-retired tortoise called Number Four."
+      }
+    },
+    {
+      "id": "c26",
+      "kind": "sales",
+      "title": "Premium framing upsell",
+      "blurb": "Why have a certificate when you could have a certificate in a gilded frame?",
+      "shortcut": {
+        "skip": "Don't check the frame supplier can keep up",
+        "bite": "The frames arrive three weeks late and two sizes too small, so every certificate is now framed as a dainty postage stamp."
+      }
+    },
+    {
+      "id": "c27",
+      "kind": "sales",
+      "title": "Breeder bulk plan",
+      "blurb": "A monthly subscription for breeders who name more puppies than they can count.",
+      "shortcut": {
+        "skip": "No cap on names per month",
+        "bite": "One enthusiastic breeder uses the plan to name every pigeon in the town square, all four thousand of them, at our cost."
+      }
+    },
+    {
+      "id": "c28",
+      "kind": "marketing",
+      "title": "Name of the Week newsletter",
+      "blurb": "A weekly email celebrating the most magnificent name we gave out.",
+      "shortcut": {
+        "skip": "Feature pets without asking their owners",
+        "bite": "We feature Captain Snugglebottom without asking, and his very private owner sends a strongly worded letter in tiny, furious handwriting."
+      }
+    },
+    {
+      "id": "c29",
+      "kind": "marketing",
+      "title": "Mascot costume",
+      "blurb": "A giant plush dog holding a giant plush certificate, for events and confusion.",
+      "shortcut": {
+        "skip": "Buy the costume without checking the eye holes",
+        "bite": "At the big pet fair our mascot walks into the Label Labs stand, knocks over their sticker printer and becomes their most viral video."
+      }
+    },
+    {
+      "id": "c30",
+      "kind": "marketing",
+      "title": "Celebrity pet naming stunt",
+      "blurb": "We name a famous local talking parrot live on stage. What could go wrong?",
+      "shortcut": {
+        "skip": "Skip the rehearsal with the parrot",
+        "bite": "The parrot learns the phrase Label Labs is better from the audience and repeats it at every event we attend for a month."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "kind": "windfall",
+      "title": "Mrs Crumpet-Hale orders more cats",
+      "text": "Our most loyal customer adopted six more cats and paid for all their certificates up front, with a thank-you cake.",
+      "meter": "runway"
+    },
+    {
+      "id": "e2",
+      "kind": "windfall",
+      "title": "Certificate goes viral",
+      "text": "A bulldog named Sir Grumbleton the Unbothered posed with his certificate and the photo went everywhere overnight.",
+      "meter": "users"
+    },
+    {
+      "id": "e3",
+      "kind": "windfall",
+      "title": "Intern finds the bug nest",
+      "text": "A new intern discovered that half our bugs came from one line that says todo fix later. Fixed later is now.",
+      "meter": "bugs"
+    },
+    {
+      "id": "e4",
+      "kind": "setback",
+      "title": "Label Labs cuts prices",
+      "text": "Our rival now prints DOG stickers for free. Some customers decide a sticker is basically a name.",
+      "meter": "users"
+    },
+    {
+      "id": "e5",
+      "kind": "setback",
+      "title": "Gold foil shortage",
+      "text": "The gold foil supplier has run out, and the replacement silver foil costs twice as much and looks like a baking tray.",
+      "meter": "runway"
+    },
+    {
+      "id": "e6",
+      "kind": "setback",
+      "title": "The great name clash",
+      "text": "Two neighbours received the same name for their dogs, Baron Wiggles, and both dogs now come when either owner calls.",
+      "meter": "morale"
+    },
+    {
+      "id": "e7",
+      "kind": "setback",
+      "title": "Printer update chaos",
+      "text": "An overnight printer driver update has turned every swirly border into a mysterious grid of tiny question marks.",
+      "meter": "bugs"
+    },
+    {
+      "id": "e8",
+      "kind": "opportunity",
+      "title": "Pet fair invitation",
+      "text": "The regional pet fair has a free stand going this sprint, right next to Label Labs.",
+      "meter": "users",
+      "card": {
+        "kind": "marketing",
+        "title": "Pet fair naming booth",
+        "blurb": "Name pets live at the fair while their owners gasp in delight.",
+        "shortcut": {
+          "skip": "Don't bring a backup laptop",
+          "bite": "The only laptop runs out of battery mid-fair and we resort to naming every pet Biscuit by hand, which Label Labs films gleefully."
+        }
+      }
+    },
+    {
+      "id": "e9",
+      "kind": "opportunity",
+      "title": "Barnaby wants a demo for friends",
+      "text": "Barnaby Quillfeather wants his friends to try the app at his garden party this sprint.",
+      "meter": "users",
+      "card": {
+        "kind": "feature",
+        "title": "Party guest mode",
+        "blurb": "Name a whole party's worth of pets from one shared phone.",
+        "shortcut": {
+          "skip": "Don't keep each guest's pets apart",
+          "bite": "All the garden party pets get merged into one account, and Barnaby now legally owns eleven spaniels on paper."
+        }
+      }
+    },
+    {
+      "id": "e10",
+      "kind": "opportunity",
+      "title": "Vet clinic chain calls",
+      "text": "A chain of friendly vet clinics wants to hand out naming certificates at every first check-up.",
+      "meter": "runway",
+      "card": {
+        "kind": "sales",
+        "title": "Vet clinic deal",
+        "blurb": "Every new patient leaves with a jab, a treat and a very fancy name.",
+        "shortcut": {
+          "skip": "Don't agree who pays for printing",
+          "bite": "The clinics assumed we pay for printing, and we assumed they did, so a lorry of unpaid certificate paper is parked outside the office."
+        }
+      }
+    },
+    {
+      "id": "e11",
+      "kind": "dilemma",
+      "title": "Name the rival's mascot?",
+      "text": "Label Labs secretly asked us to name their new mascot hamster. It pays well, but it feels a bit like helping the enemy.",
+      "meter": "runway",
+      "cost": "morale",
+      "yes": "Take the money, name the hamster",
+      "no": "Politely decline, keep our pride"
+    },
+    {
+      "id": "e12",
+      "kind": "dilemma",
+      "title": "Ottoline wants a sneak peek",
+      "text": "Dr Ottoline Sprocket asks to see the bug tracker early. Cleaning it up first would mean a weekend of overtime.",
+      "meter": "bugs",
+      "cost": "morale",
+      "yes": "Weekend bug hunt it is",
+      "no": "Show her the honest mess"
+    },
+    {
+      "id": "e13",
+      "kind": "dilemma",
+      "title": "Free certificates for all",
+      "text": "Mrs Crumpet-Hale suggests one free certificate per customer this month to spread the word.",
+      "meter": "users",
+      "cost": "runway",
+      "yes": "Free certificates, hooray",
+      "no": "Certificates are a luxury"
+    },
+    {
+      "id": "e14",
+      "kind": "dilemma",
+      "title": "Ship the new design now",
+      "text": "The new sparkly certificate design is ready-ish. Launching today would delight users but leave messy code behind.",
+      "meter": "users",
+      "cost": "debt",
+      "yes": "Sparkle now, tidy later",
+      "no": "Wait until it is tidy"
+    }
+  ]
+}

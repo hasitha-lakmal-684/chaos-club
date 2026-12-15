@@ -1,0 +1,34 @@
+{
+  "id": "shakedown",
+  "voyage": {
+    "ship": "The Rusty Promise",
+    "setting": "Still tied up in dry dock. The harbour master wants to see the engine room survive one test run before anyone is allowed to leave port.",
+    "captain": { "name": "Chief Brassbolt", "style": "gruff, loud, secretly proud of the crew" },
+    "shiftTitles": ["Shakedown run"],
+    "controls": {
+      "button": ["Steam Whistle", "Rivet Popper", "Bilge Horn", "Spark Plunger", "Boiler Bell", "Gasket Thumper", "Fog Siren", "Coal Chute Gong", "Piston Nudger", "Flywheel Kick", "Ballast Buzzer", "Valve Knocker"],
+      "switch": ["Deck Lamps", "Oil Pump", "Spare Fan", "Hull Heater", "Bilge Drain", "Mast Light", "Boiler Feed", "Gauge Backlight", "Signal Lantern", "Crew Kettle", "Rudder Lock", "Galley Vent"],
+      "dial": ["Boiler Pressure", "Furnace Draft", "Prop Pitch", "Ballast Level", "Steam Mix", "Coolant Flow", "Gear Ratio", "Rudder Trim", "Chimney Damper", "Oil Drip Rate", "Shaft Tension", "Bellows Speed"],
+      "lever": ["Main Throttle", "Reverse Gear", "Anchor Winch", "Coal Hopper", "Bulkhead Door", "Exhaust Flap", "Clutch Arm", "Pump Handle", "Sea Cock", "Brake Band"],
+      "selector": [
+        { "name": "Engine Mode", "stops": ["IDLE", "CRUISE", "FLANK"] },
+        { "name": "Fuel Type", "stops": ["COAL", "OIL", "BISCUITS"] },
+        { "name": "Bell Signal", "stops": ["ONE", "TWO", "PANIC"] },
+        { "name": "Pump Route", "stops": ["FORE", "MID", "AFT"] },
+        { "name": "Whistle Tone", "stops": ["LOW", "SHRILL", "OPERA"] },
+        { "name": "Boiler Stage", "stops": ["WARM", "HOT", "MOLTEN"] },
+        { "name": "Lamp Colour", "stops": ["RED", "GREEN", "BLUE"] },
+        { "name": "Ventilation", "stops": ["CLOSED", "AJAR", "GALE"] },
+        { "name": "Crew Mood", "stops": ["CALM", "TENSE", "SINGING"] },
+        { "name": "Tide Setting", "stops": ["EBB", "SLACK", "FLOOD"] }
+      ]
+    },
+    "lines": {
+      "shiftStart": ["Right, you lot. Nothing fancy. Just don't sink us in the harbour.", "Shout what's on your screen. Somebody else has the knob."],
+      "lowHull": ["She's groaning! Talk to each other!", "That's not steam, that's the hull leaking!"],
+      "cleared": ["Not bad. Not good either, but not bad.", "She holds! Harbour master's waving us out."],
+      "won": "We made port in one piece. Mostly one piece.",
+      "lost": "Well. She's a submarine now."
+    }
+  }
+}

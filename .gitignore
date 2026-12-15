@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.angular/
+data/
+*.db
+*.db-wal
+*.db-shm
+coverage/
+test-results/
+playwright-report/
+.env
+*.pem
+
+# Local Claude Code permissions (per developer)
+settings.json

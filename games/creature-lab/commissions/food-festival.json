@@ -1,0 +1,56 @@
+{
+  "title": "The Taste Tester",
+  "client": "The Grand Festival of Questionable Food",
+  "brief": "The festival needs a creature to taste every dish and smile for the photos. The last taste tester has gone home and will not say why.",
+  "words": [
+    "a spicy chilli",
+    "burnt toast",
+    "a soggy chip",
+    "a melting ice cream",
+    "a hot dog",
+    "a giant pretzel",
+    "a wobbly jelly",
+    "a garlic bulb",
+    "a doughnut",
+    "a pineapple",
+    "a taco",
+    "corn on the cob",
+    "a stack of pancakes",
+    "a plate of spaghetti",
+    "a birthday cake",
+    "a rolling pin",
+    "a whisk",
+    "a tall chef hat",
+    "a pepper grinder",
+    "a cupcake",
+    "a sausage",
+    "a cheese grater",
+    "a watermelon",
+    "a sushi roll",
+    "a fortune cookie",
+    "an angry onion",
+    "a mushroom",
+    "a sour lemon"
+  ],
+  "hybrids": [
+    "grumpy",
+    "tropical",
+    "steampunk",
+    "tiny"
+  ],
+  "job": {
+    "title": "Official Taste Tester",
+    "questions": [
+      "How would you politely tell a chef their dish is terrible?",
+      "What is the strangest thing you have ever eaten?",
+      "Where do you see yourself in five years?",
+      "What is your greatest weakness?",
+      "Tell us about a time you handled conflict at work.",
+      "Why should we hire you over a slightly larger creature?",
+      "How do you handle pressure and tight deadlines?",
+      "What would your previous owner say about you?",
+      "Describe your ideal working day.",
+      "Do you have any questions for us?"
+    ]
+  }
+}

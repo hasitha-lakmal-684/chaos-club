@@ -1,0 +1,56 @@
+{
+  "title": "The Night Guard",
+  "client": "The Museum of Slightly Odd Things",
+  "brief": "The museum wants a creature to guard its galleries at night. It must look alert, trustworthy and not at all like one of the exhibits.",
+  "words": [
+    "a dinosaur skeleton",
+    "a creaky floorboard",
+    "a revolving door",
+    "a framed portrait",
+    "a torch",
+    "a velvet rope",
+    "a mummy",
+    "a security camera",
+    "a marble statue",
+    "a suit of armour",
+    "an ancient vase",
+    "a snow globe",
+    "a nosy owl",
+    "a ring of keys",
+    "a moth",
+    "a spider web",
+    "a tea flask",
+    "a midnight sandwich",
+    "a jewelled crown",
+    "a treasure chest",
+    "a telescope",
+    "a meteorite",
+    "a stuffed bear",
+    "a model ship",
+    "a walkie-talkie",
+    "a bat",
+    "a melting candle",
+    "a woolly mammoth"
+  ],
+  "hybrids": [
+    "ninja",
+    "baby",
+    "golden",
+    "sleepy"
+  ],
+  "job": {
+    "title": "Head of Night Security",
+    "questions": [
+      "What would you do if an exhibit started moving at 3 a.m.?",
+      "How do you stay awake on a quiet night shift?",
+      "What is your greatest weakness?",
+      "Tell us about a time you handled conflict at work.",
+      "Why should we hire you over a slightly larger creature?",
+      "How do you handle pressure and tight deadlines?",
+      "What would your previous owner say about you?",
+      "Describe your ideal working day.",
+      "How do you get along with the rest of the team?",
+      "What salary are you expecting, in snacks?"
+    ]
+  }
+}

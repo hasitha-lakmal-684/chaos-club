@@ -1,0 +1,56 @@
+{
+  "title": "A Mascot for Mondays",
+  "client": "The Ministry of Mondays",
+  "brief": "The Ministry is launching a campaign called 'Mondays: They Could Be Worse' and needs a mascot. It should be friendly, memorable and only slightly upsetting.",
+  "words": [
+    "a cold coffee mug",
+    "a jammed printer",
+    "a broken stapler",
+    "a tangled cable",
+    "the last biscuit",
+    "a lost umbrella",
+    "a sticky note",
+    "a paper clip",
+    "a swivel chair",
+    "a wilting office plant",
+    "a fire extinguisher",
+    "a whiteboard",
+    "a calculator",
+    "a rubber stamp",
+    "a filing cabinet",
+    "a desk fan",
+    "an overheating laptop",
+    "a lanyard",
+    "a water cooler",
+    "a hole punch",
+    "a ring binder",
+    "a sad desk salad",
+    "a vending machine",
+    "an alarm clock",
+    "a pencil sharpener",
+    "a paper aeroplane",
+    "a rubber band ball",
+    "a soggy tea bag"
+  ],
+  "hybrids": [
+    "pirate",
+    "robot",
+    "Victorian",
+    "disco"
+  ],
+  "job": {
+    "title": "Head of Morale",
+    "questions": [
+      "How would you cheer up a team on a wet Monday morning?",
+      "Where do you see yourself in five years?",
+      "What is your greatest weakness?",
+      "Tell us about a time you handled conflict at work.",
+      "Why should we hire you over a slightly larger creature?",
+      "How do you handle pressure and tight deadlines?",
+      "What would your previous owner say about you?",
+      "Describe your ideal working day.",
+      "How do you get along with the rest of the team?",
+      "What salary are you expecting, in snacks?"
+    ]
+  }
+}

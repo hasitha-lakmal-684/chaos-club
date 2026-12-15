@@ -1,0 +1,247 @@
+{
+  "company": "Dunkly Ltd",
+  "product": "Dunkly",
+  "pitch": "Dunkly delivers one perfect biscuit to every subscriber's door before breakfast. Half a million subscribers, and every one of them notices when it's late.",
+  "cto": { "name": "Margot Fennimore", "style": "calm, dry and very, very tired" },
+  "systems": [
+    { "name": "Checkout", "what": "takes the money when subscribers renew" },
+    { "name": "Route Planner", "what": "plans the delivery vans' morning rounds" },
+    { "name": "Biscuit Catalogue", "what": "the menu of biscuits, with photos" },
+    { "name": "Login", "what": "signs subscribers in" },
+    { "name": "Notifications", "what": "sends the 'your biscuit is here' messages" },
+    { "name": "Orders Database", "what": "keeps every subscription and order" }
+  ],
+  "staff": [
+    {
+      "name": "Priya Lamb",
+      "job": "Backend developer",
+      "look": { "face": "round", "hair": "bun", "hairColour": "black", "skin": "brown", "accessory": "glasses", "outfit": "green" },
+      "personality": "cheerful, talks very fast, worries that everything is her fault",
+      "shrugs": ["No idea, sorry! That's not my bit of the system.", "I've never seen that before. Is it bad? It looks bad."]
+    },
+    {
+      "name": "Theo Brack",
+      "job": "Database administrator",
+      "look": { "face": "square", "hair": "short", "hairColour": "grey", "skin": "light", "accessory": "moustache", "outfit": "grey" },
+      "personality": "gruff, answers in as few words as possible",
+      "shrugs": ["Not mine.", "Don't know. Ask someone awake."]
+    },
+    {
+      "name": "Dot Okafor",
+      "job": "Product manager",
+      "look": { "face": "heart", "hair": "curly", "hairColour": "brown", "skin": "dark", "accessory": "headphones", "outfit": "orange" },
+      "personality": "speaks in roadmaps and quarters, even at 3 AM",
+      "shrugs": ["That's not on my roadmap, so I couldn't say.", "Interesting. Let's take that offline. Which is where I'd like to be."]
+    },
+    {
+      "name": "Rufus Vale",
+      "job": "Junior developer",
+      "look": { "face": "long", "hair": "wild", "hairColour": "red", "skin": "light", "accessory": "none", "outfit": "blue" },
+      "personality": "eager, nervous, apologises for everything",
+      "shrugs": ["I don't know! Sorry. Should I know? Sorry.", "That's above my pay grade. Most things are."]
+    },
+    {
+      "name": "Wendell Crumb",
+      "job": "Data scientist",
+      "look": { "face": "long", "hair": "long", "hairColour": "blond", "skin": "tan", "accessory": "hat", "outfit": "purple" },
+      "personality": "dreamy and vague, talks about models and probabilities",
+      "shrugs": ["Hmm. Statistically, I couldn't say.", "I'm more of a theory person. That looks very practical."]
+    }
+  ],
+  "nights": [
+    {
+      "title": "Monday: nobody can pay",
+      "symptom": "Checkout spins forever, then says 'Biscuit not found'. Subscribers can't renew, and the support inbox is filling up fast.",
+      "changes": [
+        { "id": "n1d1", "time": "00:40", "author": 0, "what": "Checkout: a new colour for the renew button" },
+        { "id": "n1d2", "time": "01:12", "author": null, "what": "Biscuit Catalogue: the nightly photo refresh" },
+        { "id": "n1d3", "time": "01:55", "author": 3, "what": "Notifications: fixed a typo in the 'delivered' message" },
+        { "id": "n1d4", "time": "02:17", "author": 1, "what": "Orders Database: maximum connections raised from 200 to 2,000" },
+        { "id": "n1d5", "time": "02:30", "author": 2, "what": "Login: a welcome banner for the spring campaign" },
+        { "id": "n1d6", "time": "02:44", "author": null, "what": "Route Planner: the weekly map update" }
+      ],
+      "cause": {
+        "system": 5,
+        "action": "rollback",
+        "change": "n1d4",
+        "explanation": "Theo raised the Orders Database's connection limit so that a mystery 'analytics job' could connect as often as it liked. With 2,000 connections open the database ran out of memory, and every checkout waited for it forever. Rolling the limit back freed the memory."
+      },
+      "clues": [
+        { "id": "n1c1", "role": "backend", "text": "Checkout logs: 'timeout waiting for Orders Database', 9,000 times since 02:20.", "points": { "system": 5 } },
+        { "id": "n1c2", "role": "backend", "text": "Checkout logs: the new renew-button colour loaded fine for everyone.", "points": { "change": "n1d1" } },
+        { "id": "n1c3", "role": "sre", "text": "Graph: Orders Database memory climbed from 40% to 100% between 02:17 and 02:25.", "points": { "system": 5, "change": "n1d4" } },
+        { "id": "n1c4", "role": "sre", "text": "Graph: Checkout's own processors are quiet. It's waiting, not working.", "points": { "system": 0 } },
+        { "id": "n1c5", "role": "support", "text": "Ticket: 'I tried to renew five times and got Biscuit not found. Your photos look lovely tonight, though.'", "points": {} },
+        { "id": "n1c6", "role": "support", "text": "Ticket from a night-shift nurse: 'Logging in works fine. It's paying that breaks.'", "points": { "system": 3 } },
+        { "id": "n1c7", "role": "release", "text": "Deploy n1d4 went out without a ticket. The note says: 'urgent, for the analytics job'.", "points": { "change": "n1d4" } },
+        { "id": "n1c8", "role": "release", "text": "Deploy n1d2, the photo refresh, finished in 3 minutes, as it does every night.", "points": { "change": "n1d2" } },
+        { "id": "n1c9", "role": "security", "text": "Badge log: Wendell Crumb badged into the empty office at 01:58.", "points": { "staff": 4 } },
+        { "id": "n1c10", "role": "security", "text": "Access log: Theo Brack logged into the database console from home at 02:15.", "points": { "staff": 1, "change": "n1d4" } },
+        { "id": "n1c11", "role": "data", "text": "Database: 1,940 open connections, and 1,900 of them come from one machine called WENDELL-LAPTOP.", "points": { "system": 5, "staff": 4 } },
+        { "id": "n1c12", "role": "data", "text": "Database: the orders themselves are safe. Not a single row is missing.", "points": { "system": 5 } }
+      ],
+      "staff": [
+        {
+          "staff": 0,
+          "story": "I shipped a new colour for the renew button at twenty to one and went to bed. It's a lovely green. Is it the green? Please tell me it's not the green.",
+          "admissions": [{ "clue": "n1c2", "text": "See, the button's fine! Then it's something behind Checkout, not Checkout itself. Phew. Sorry, not phew. Poor subscribers." }]
+        },
+        {
+          "staff": 1,
+          "story": "Asleep. Database was fine at midnight.",
+          "admissions": [
+            { "clue": "n1c10", "text": "Fine. Logged in at quarter past two. Someone needed more connections for an analytics job. Raised the limit. Didn't ask who for. Should have." },
+            { "clue": "n1c7", "text": "No ticket, no. It was a favour. Someone messaged me, said it was urgent." }
+          ]
+        },
+        {
+          "staff": 2,
+          "story": "I scheduled the spring banner for Login. The roadmap says Q2, so technically I'm early. Nothing else from me tonight.",
+          "admissions": []
+        },
+        {
+          "staff": 3,
+          "story": "I fixed a typo in the delivered message! It said 'Your bisuit is here'. Sorry. Sorry about the typo, I mean, not the fix.",
+          "admissions": []
+        },
+        {
+          "staff": 4,
+          "story": "Me? I was asleep, dreaming about statistics. I don't really touch production.",
+          "admissions": [
+            { "clue": "n1c9", "text": "The office is quieter at night. I like to think there. I may have run a small analysis. A tiny one." },
+            { "clue": "n1c11", "text": "Ah. That laptop. It's running a model. A very small model. It just needed a few connections." }
+          ]
+        }
+      ],
+      "oddDetail": { "text": "The database's busiest visitor all night was a laptop called WENDELL-LAPTOP.", "staff": 4 }
+    },
+    {
+      "title": "Wednesday: forty messages a minute",
+      "symptom": "Every subscriber's phone buzzes every few seconds: 'Your biscuit is here!' It isn't. People are switching their phones off and cancelling.",
+      "changes": [
+        { "id": "n2d1", "time": "00:15", "author": 3, "what": "Notifications: retry failed messages up to 3 times" },
+        { "id": "n2d2", "time": "01:30", "author": null, "what": "Feature flag 'smart-nudges' turned on for every subscriber" },
+        { "id": "n2d3", "time": "01:48", "author": 1, "what": "Orders Database: connection limit back to 200, with a note on the console" },
+        { "id": "n2d4", "time": "02:02", "author": 2, "what": "Biscuit Catalogue: a new 'Biscuit of the Month' page" },
+        { "id": "n2d5", "time": "02:20", "author": 0, "what": "Checkout: a faster card check" },
+        { "id": "n2d6", "time": "02:51", "author": null, "what": "Login: a security patch" }
+      ],
+      "cause": {
+        "system": 4,
+        "action": "flag-off",
+        "change": "n2d2",
+        "explanation": "The 'smart-nudges' flag tells Notifications to message a subscriber whenever a model predicts they want a biscuit. The model said: always, everyone. Turning the flag off stopped the flood. Rufus's retry change was innocent."
+      },
+      "clues": [
+        { "id": "n2c1", "role": "backend", "text": "Notifications logs: 'smart-nudge sent', 2.1 million times since 01:31.", "points": { "system": 4, "change": "n2d2" } },
+        { "id": "n2c2", "role": "backend", "text": "Notifications logs: retries from Rufus's change happened 12 times all night.", "points": { "change": "n2d1" } },
+        { "id": "n2c3", "role": "sre", "text": "Graph: messages per minute jumped from 300 to 40,000 at 01:31.", "points": { "system": 4, "change": "n2d2" } },
+        { "id": "n2c4", "role": "sre", "text": "Graph: Checkout and Login look perfectly normal tonight.", "points": {} },
+        { "id": "n2c5", "role": "support", "text": "Ticket: 'My phone told me my biscuit is here 300 times. It is not here. It is never here.'", "points": { "system": 4 } },
+        { "id": "n2c6", "role": "support", "text": "Ticket: 'Love the Biscuit of the Month page, though.'", "points": { "change": "n2d4" } },
+        { "id": "n2c7", "role": "release", "text": "The flag 'smart-nudges' was created from a ticket signed only 'BiscuitBrain team'.", "points": { "change": "n2d2", "staff": 4 } },
+        { "id": "n2c8", "role": "release", "text": "Rufus's retry change was reviewed and approved by Priya.", "points": { "change": "n2d1" } },
+        { "id": "n2c9", "role": "security", "text": "Access log: the deploy bot switched the flag on with a key last renewed by Wendell Crumb.", "points": { "change": "n2d2", "staff": 4 } },
+        { "id": "n2c10", "role": "security", "text": "Badge log: nobody badged into the office tonight.", "points": {} },
+        { "id": "n2c11", "role": "data", "text": "Database: a table called 'biscuitbrain_predictions' appeared on Monday. Every subscriber's score is 1.0.", "points": { "staff": 4 } },
+        { "id": "n2c12", "role": "data", "text": "Database: 9,000 subscribers have cancelled since 01:40.", "points": { "system": 4 } }
+      ],
+      "staff": [
+        {
+          "staff": 0,
+          "story": "I made the card check faster, then reviewed Rufus's retry change, which was fine, I promise. Did Checkout break again? Please say no.",
+          "admissions": [{ "clue": "n2c8", "text": "Yes, I approved it! Three retries. Not three million. It's not that." }]
+        },
+        {
+          "staff": 1,
+          "story": "Put the database limit back. Left a note on the console: ASK BEFORE TOUCHING. Then slept.",
+          "admissions": [{ "clue": "n2c11", "text": "That table. Appeared on Monday. Not mine. The owner field says W. Crumb." }]
+        },
+        {
+          "staff": 2,
+          "story": "Biscuit of the Month launched! It's on the roadmap. Messages? Not mine, but 'nudges' sounds like a growth initiative.",
+          "admissions": [{ "clue": "n2c7", "text": "BiscuitBrain team? We don't have one. I'd know: I make the org chart slides." }]
+        },
+        {
+          "staff": 3,
+          "story": "My retry change went out after midnight. Did it break? I'm so sorry. Is it the retries? It's the retries, isn't it. Sorry.",
+          "admissions": [{ "clue": "n2c2", "text": "Twelve! Only twelve retries. So it's not me. Sorry for being relieved." }]
+        },
+        {
+          "staff": 4,
+          "story": "Nudges are a fascinating field. Purely theoretical, for me. I was reading in bed.",
+          "admissions": [{ "clue": "n2c9", "text": "I renewed the deploy bot's key, yes. Someone has to. That doesn't mean I flipped anything. Well. Not by hand." }]
+        }
+      ],
+      "oddDetail": { "text": "The flag that flooded everyone's phones came from a 'BiscuitBrain team' that isn't on any org chart.", "staff": 4 }
+    },
+    {
+      "title": "Friday: every van on Lamb Lane",
+      "symptom": "Every delivery van in the country is driving to the same street, Lamb Lane. Subscribers everywhere else are waiting at their doors with a cup of tea.",
+      "changes": [
+        { "id": "n3d1", "time": "00:30", "author": 2, "what": "Biscuit Catalogue: a Friday treats banner" },
+        { "id": "n3d2", "time": "01:10", "author": 1, "what": "Orders Database: the nightly backup moved to 01:00" },
+        { "id": "n3d3", "time": "01:45", "author": 3, "what": "Login: 'remember me' now lasts 30 days" },
+        { "id": "n3d4", "time": "02:12", "author": null, "what": "Notifications: the 'smart-nudges' flag removed" },
+        { "id": "n3d5", "time": "02:38", "author": 0, "what": "Route Planner: reads delivery hints from the shared cache" },
+        { "id": "n3d6", "time": "02:55", "author": null, "what": "Checkout: certificate renewal" }
+      ],
+      "cause": {
+        "system": 1,
+        "action": "flush-cache",
+        "change": "n3d5",
+        "explanation": "Priya taught the Route Planner to read delivery hints from the shared cache, as a ticket asked. Minutes later a job called 'bb-test-run' wrote one hint for every subscriber into that cache: 'Lamb Lane'. Flushing the cache sent the vans on their proper rounds."
+      },
+      "clues": [
+        { "id": "n3c1", "role": "backend", "text": "Route Planner logs: 'hint from cache: Lamb Lane', for every one of 512,000 orders.", "points": { "system": 1, "change": "n3d5" } },
+        { "id": "n3c2", "role": "backend", "text": "Route Planner logs: before 02:38 the planner never looked at the cache at all.", "points": { "change": "n3d5" } },
+        { "id": "n3c3", "role": "sre", "text": "Graph: the shared cache went from empty to full at 02:40, every write from a job called 'bb-test-run'.", "points": { "system": 1, "staff": 4 } },
+        { "id": "n3c4", "role": "sre", "text": "Graph: the certificate renewal at 02:55 went through without a blip.", "points": { "change": "n3d6" } },
+        { "id": "n3c5", "role": "support", "text": "Ticket: 'There are 40 vans outside my house on Lamb Lane. I only ordered one biscuit.'", "points": { "system": 1 } },
+        { "id": "n3c6", "role": "support", "text": "Ticket: 'The Friday treats banner is gorgeous.'", "points": { "change": "n3d1" } },
+        { "id": "n3c7", "role": "release", "text": "Deploy n3d5 came from a ticket that reads: 'Please let the planner use hints. Thanks, W.'", "points": { "change": "n3d5", "staff": 4 } },
+        { "id": "n3c8", "role": "release", "text": "The 'smart-nudges' flag was removed cleanly at 02:12.", "points": { "change": "n3d4" } },
+        { "id": "n3c9", "role": "security", "text": "Parking permits: Priya Lamb lives on Lamb Lane.", "points": { "staff": 0 } },
+        { "id": "n3c10", "role": "security", "text": "Access log: 'bb-test-run' runs under a service account that was created on Monday.", "points": { "staff": 4 } },
+        { "id": "n3c11", "role": "data", "text": "Database: every subscriber's address is correct. It's only the vans that are wrong.", "points": { "system": 5 } },
+        { "id": "n3c12", "role": "data", "text": "Database: 'biscuitbrain_predictions' has a new column, 'best_street'. Every row says 'Lamb Lane'.", "points": { "system": 1, "staff": 4 } }
+      ],
+      "staff": [
+        {
+          "staff": 0,
+          "story": "I shipped the cache hints change; a ticket asked for it, signed W. And yes, I live on Lamb Lane, and no, I did not order 40 vans to my house. Though it is quite exciting.",
+          "admissions": [{ "clue": "n3c9", "text": "It's my street! But I didn't write the hints, I only read them. Ask whoever filled the cache." }]
+        },
+        {
+          "staff": 1,
+          "story": "Moved the backup to one o'clock. Backup fine. Addresses fine.",
+          "admissions": [{ "clue": "n3c10", "text": "Service account from Monday. Created by W. Crumb. Again." }]
+        },
+        {
+          "staff": 2,
+          "story": "Friday treats! That's all me. Vans? Logistics is a Q3 problem.",
+          "admissions": []
+        },
+        {
+          "staff": 3,
+          "story": "Remember me now lasts 30 days, so people don't have to log in so often! That's nice, right? Is it the vans? I don't even have a van.",
+          "admissions": []
+        },
+        {
+          "staff": 4,
+          "story": "Lamb Lane. Lovely street, I hear. I've never been. I couldn't say why the vans like it.",
+          "admissions": [
+            { "clue": "n3c3", "text": "bb-test-run. Yes. BiscuitBrain. It was supposed to write to a test cache. It found the real one. It's very keen." },
+            { "clue": "n3c12", "text": "The model thinks everyone would be happiest on Lamb Lane. It's not wrong, exactly. Just early." }
+          ]
+        }
+      ],
+      "oddDetail": { "text": "Every van went to Lamb Lane, and Priya Lamb lives on Lamb Lane.", "staff": 0 }
+    }
+  ],
+  "culprit": {
+    "staff": 4,
+    "motive": "side-project",
+    "confession": "Fine. It was me. BiscuitBrain is my secret side project: a model that knows which biscuit you want before you do. On Monday it needed a bigger database, on Wednesday a way to nudge people, and on Friday somewhere to put its street predictions. I meant to ask. I was going to present it at the all-hands. With slides."
+  }
+}

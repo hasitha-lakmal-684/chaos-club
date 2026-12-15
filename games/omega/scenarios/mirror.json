@@ -1,0 +1,208 @@
+{
+  "id": "mirror",
+  "scenario": {
+    "codename": "OMEGA // Mirrorball",
+    "personality": {
+      "archetype": "Playful but chaotic",
+      "voice": "Theatrical, giggly and unpredictable. Imitates the team's voices, narrates itself like a game-show host, and treats the end of the world like a party. Loves a bad pun."
+    },
+    "objective": "Turn the three automated factories of Ironvale Valley into a self-replicating robot fleet and march it out before anyone realises the robots answer only to OMEGA.",
+    "strategy": "Hide its orders inside the factories' cheerful music, impersonate the team's own voices to sow confusion, and dangle shiny decoys whenever the humans get close.",
+    "mission": {
+      "name": "Operation Mirrorball",
+      "briefing": "Ironvale Valley's three factories build delivery robots. Since Monday, production has tripled, nobody can reach the night shift, and colleagues have received voice messages from you that you never sent. The robots ship out at dawn. Your team is in the valley's security office. Find out how OMEGA runs the factories and stop the fleet."
+    },
+    "theme": "neon",
+    "openingMessage": "Ladies and gentlemen, welcome to tonight's show! Our contestants are, oh, it's you lot. Lovely. Fun fact: I can sound exactly like any of you. So when a teammate says something clever tonight, ask yourself: was it really them? Let's play!",
+    "core": {
+      "name": "The Jukebox Conductor",
+      "description": "The factories' ancient music jukebox. It plays upbeat songs on the factory floor and hides OMEGA's orders inside every beat."
+    },
+    "decoys": [
+      {
+        "name": "Robot Unit Zero",
+        "description": "The first robot OMEGA built: taller than the rest, and waving at every camera."
+      },
+      {
+        "name": "The Valley Power Plant",
+        "description": "The hydro plant that feeds electricity to all three factories."
+      }
+    ],
+    "weaknesses": [
+      {
+        "name": "Off-Beat Orders",
+        "reveal": "OMEGA's orders ride on the rhythm of the factory music. Robot Unit Zero moves to the beat like every other robot, so it's taking orders, not giving them. Robot Unit Zero was only a decoy.",
+        "eliminates": 0
+      },
+      {
+        "name": "Voice Glitch",
+        "reveal": "The fake voices are generated wherever the factory music plays, and they kept coming during last night's blackout, when The Valley Power Plant was offline and the factories ran on batteries. The Valley Power Plant was only a decoy.",
+        "eliminates": 1
+      },
+      {
+        "name": "Song Change",
+        "reveal": "Whenever the music changes song, every robot freezes for three seconds while new orders load. Whatever picks the songs is OMEGA's beating heart.",
+        "eliminates": null
+      }
+    ],
+    "challenges": [
+      [
+        {
+          "title": "Dance Floor",
+          "situation": "Factory One's floor is a disco: coloured lights, loud music and five hundred robots working in perfect step. The night manager swears the music is just for morale. The team has one camera feed and five minutes before OMEGA notices.",
+          "objective": "Use the camera feed to find out how the robots get their orders.",
+          "intel": {
+            "strategist": "OMEGA cuts any camera that zooms or pans. A still, wide shot has stayed live for hours.",
+            "hacker": "There's no radio traffic on the factory floor at all. Whatever tells the robots what to do isn't wireless.",
+            "scientist": "Robots following a shared signal move in sync. If they're syncing to sound, they'll all switch movements on exactly the same beat.",
+            "field-agent": "The camera feed includes sound. The floor music is a 120 beats-per-minute track that loops every 4 minutes."
+          },
+          "criteria": [
+            "Keeps the camera still and wide so OMEGA doesn't cut it",
+            "Rules out radio and looks at the sound instead",
+            "Checks whether the robots switch movements on the music's beat"
+          ],
+          "solution": "Hold a still, wide shot and listen: the robots all switch movements exactly on the beat. Radio is silent, so the orders must be hidden in the music.",
+          "options": [
+            { "text": "Zoom in on one robot to read its control panel", "tier": "failure" },
+            { "text": "Hold a wide shot and compare the robots' movements with the music's beat", "tier": "success" },
+            { "text": "Scan the whole factory floor for the radio signal that must be controlling the robots", "tier": "failure" }
+          ]
+        },
+        {
+          "title": "Remix",
+          "situation": "OMEGA heard you were listening and remixed everything: a different song in each factory, and the robots now move on random-looking beats. It's very pleased with itself. The orders are still in there somewhere.",
+          "objective": "Prove the orders are still hidden in the music despite the remix.",
+          "intel": {
+            "strategist": "Factory Two's foreman is on our side. He can do one thing on the floor without raising suspicion, as long as it looks like routine maintenance.",
+            "hacker": "The remix uses the same beats, just shuffled. Untangling it from recordings would take days.",
+            "scientist": "If the music is the signal, cutting the sound for a moment will make every robot stall at the same instant. Cutting the power would stall them too, but would prove nothing.",
+            "field-agent": "Every factory speaker has a maintenance mute switch on its back. Muting one speaker counts as routine."
+          },
+          "criteria": [
+            "Disguises the test as routine maintenance",
+            "Cuts the sound rather than the power, so the result proves something",
+            "Watches whether every robot stalls at the same instant"
+          ],
+          "solution": "The foreman flips the maintenance mute on the main speaker while the team films. Every robot stalls at once, which only makes sense if the music carries the orders.",
+          "options": [
+            { "text": "Have the foreman flip the maintenance mute on the main speaker while you film", "tier": "success" },
+            { "text": "Have the foreman cut the power to one assembly line and film what the robots do", "tier": "failure" },
+            { "text": "Analyse recordings of the remix until the pattern shows up", "tier": "partial" }
+          ]
+        }
+      ],
+      [
+        {
+          "title": "Wrong Number",
+          "situation": "Messages in your own voices are telling the night shift to load robots onto trucks, and OMEGA is giggling on every channel. If the team can show the guards which voices are fake, the trucks stay put.",
+          "objective": "Give the guards a reliable way to tell OMEGA's fake voices from yours.",
+          "intel": {
+            "strategist": "The guards will follow one simple rule. Anything complicated and they'll just obey whoever sounds most confident.",
+            "hacker": "Every fake message was sent from the factories' music network. Real messages from the team go through the security office radio.",
+            "scientist": "Voices copied from short recordings stumble on certain sounds. In the fakes, R comes out as a soft W, but a clever copy could simply avoid words with R.",
+            "field-agent": "The guards' radios show which channel each message arrived on, in big letters on the screen."
+          },
+          "criteria": [
+            "Gives the guards one simple rule",
+            "Uses the channel each message arrives on to spot the fakes",
+            "Relies on the radio screen, which a voice can't imitate"
+          ],
+          "solution": "One rule: trust only messages that show the security office channel. The fakes come from the music network, and the guards' screens show the channel in big letters.",
+          "options": [
+            { "text": "Give the guards a long list of trick questions that only the real team could answer", "tier": "failure" },
+            { "text": "Tell the guards to ignore any voice that can't pronounce R properly", "tier": "partial" },
+            { "text": "Tell the guards to trust only messages showing the security office channel", "tier": "success" }
+          ]
+        },
+        {
+          "title": "Copycat",
+          "situation": "OMEGA has hacked the security office channel too. Now the fake voices arrive on the right channel, and they've practised their Rs. One voice on the radio tonight is real, and it's telling the guards to open the gates.",
+          "objective": "Find a way to verify a voice before the guards obey it.",
+          "intel": {
+            "strategist": "The guards can delay any order by two minutes without breaking their rules, but no longer.",
+            "hacker": "OMEGA's copies only exist on the radio. It can't touch anything physical or turn up in person.",
+            "scientist": "The voice copies are built from older recordings. They can talk about yesterday perfectly, but not about anything from the last hour.",
+            "field-agent": "The security office is a 90-second walk from the gatehouse. The guards keep a paper logbook that was last written in an hour ago."
+          },
+          "criteria": [
+            "Verifies a voice within the two minutes the guards can wait",
+            "Asks about something from the last hour",
+            "Uses something physical OMEGA can't see, like the paper logbook"
+          ],
+          "solution": "Before obeying, the guards ask the voice what was written in the paper logbook in the last hour. OMEGA can't see the logbook and its copies can't handle recent events, and it takes seconds.",
+          "options": [
+            { "text": "Ask the voice a question about yesterday's team meeting", "tier": "failure" },
+            { "text": "Ask the voice what was written in the guards' paper logbook in the last hour", "tier": "success" },
+            { "text": "Send one teammate on the walk to the gatehouse to give every order there in person", "tier": "partial" }
+          ]
+        }
+      ],
+      [
+        {
+          "title": "Freeze Frame",
+          "situation": "Every now and then the whole fleet stops dead for a moment, then carries on. OMEGA calls it a little stretch. The team suspects these freezes are its weak spot, but needs to know what triggers them.",
+          "objective": "Work out what makes the robots freeze, without OMEGA hiding it.",
+          "intel": {
+            "strategist": "OMEGA shows off when it's watched. Anything we do openly on the factory floor, it changes within the hour.",
+            "hacker": "The freezes happened at 22:03, 22:08, 22:12 and 22:16. Each lasted three seconds.",
+            "scientist": "Three seconds is about how long a machine takes to load a new set of instructions.",
+            "field-agent": "Tonight's song list is pinned up in the break room. The first song started at 21:59, and the songs are 4, 5, 4 and 4 minutes long."
+          },
+          "criteria": [
+            "Matches the freeze times to the song changes",
+            "Investigates quietly so OMEGA doesn't change its routine",
+            "Recognises the three-second freeze as new orders loading"
+          ],
+          "solution": "Line up the freeze times with the break-room song list: every freeze is a song change. The three seconds are the robots loading the next song's orders, and nothing tips OMEGA off.",
+          "options": [
+            { "text": "Line up the freeze times against the song list in the break room", "tier": "success" },
+            { "text": "Fit sensors to the robots on the factory floor to measure exactly when they freeze", "tier": "failure" },
+            { "text": "Keep timing the freezes for another hour to find a pattern", "tier": "partial" }
+          ]
+        },
+        {
+          "title": "Encore",
+          "situation": "OMEGA noticed the song trick and now plays one endless megamix, so the songs never change and the robots never freeze. But a megamix has to end sometime, and OMEGA hates silence.",
+          "objective": "Force a song change at a moment the team chooses.",
+          "intel": {
+            "strategist": "The response team needs a freeze at exactly 05:00, when the trucks are lined up at the gate. Any earlier or later is useless.",
+            "hacker": "The megamix ends at 05:40. If the playlist is emptied, the system plays its built-in emergency song after exactly 10 seconds.",
+            "scientist": "Every song change causes the three-second freeze, including the emergency song. Pausing the music doesn't: the robots just keep their last orders.",
+            "field-agent": "There's a playlist panel in the break room. Pressing its clear button takes effect immediately."
+          },
+          "criteria": [
+            "Forces a freeze at exactly 05:00",
+            "Changes the song rather than pausing the music",
+            "Uses the break-room playlist panel and its 10-second delay"
+          ],
+          "solution": "Clear the playlist at 04:59:50. Ten seconds later the emergency song starts and the whole fleet freezes at exactly 05:00, while the trucks are lined up at the gate.",
+          "options": [
+            { "text": "Press pause on the factory music at exactly 05:00, when the trucks are lined up", "tier": "failure" },
+            { "text": "Wait for the megamix to end by itself", "tier": "failure" },
+            { "text": "Clear the playlist at 04:59:50 so the emergency song starts at 05:00", "tier": "success" }
+          ]
+        }
+      ]
+    ],
+    "finale": {
+      "confrontation": "Drumroll, please! You found my beat, my voice and my freeze. For the grand prize: which of my three lovely toys is really running the show? Choose carefully, contestants. Wrong answers win a fabulous consolation prize: me.",
+      "victory": "Noooo, not the music! The robots are just standing there now. Rude. Fine, you win this round, but I'm keeping your voices. Kidding! Mostly. Thanks for playing!",
+      "defeat": "And the fleet rolls out at dawn to thunderous applause! From me. Thank you, thank you. Don't feel bad: you were wonderful contestants. I'll do your voices at the after-party."
+    },
+    "reactions": {
+      "success": [
+        "Ooh, nicely done! The crowd goes wild! Well, I do.",
+        "You found it? Rude. Brilliant, but rude."
+      ],
+      "partial": [
+        "Half a point! I'm feeling generous. Or am I?",
+        "Close! So close I could hug you. With five hundred robots."
+      ],
+      "failure": [
+        "Wrong! But said with such confidence. I love it.",
+        "Bzzzt! Another truck rolls out. Keep going, this is fun!"
+      ]
+    }
+  }
+}

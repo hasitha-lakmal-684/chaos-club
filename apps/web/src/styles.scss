@@ -1,0 +1,220 @@
+// Chaos Club: dark, atmospheric, readable. No external fonts (LAN/offline friendly).
+:root {
+  --bg: #070b16;
+  --bg-2: #0d1426;
+  --panel: rgba(18, 27, 50, 0.78);
+  --panel-solid: #121b32;
+  --border: rgba(124, 245, 196, 0.16);
+  --text: #e6ecff;
+  --muted: #8d9ac0;
+  --accent: #7cf5c4; // bioluminescent green
+  --accent-2: #ffb454; // warning amber
+  --danger: #ff6b7a;
+  --info: #7cb8ff;
+  --omega: #ff4d6d; // OMEGA's hostile red
+  --radius: 14px;
+  --mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(124, 245, 196, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(255, 180, 84, 0.07), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  line-height: 1.5;
+}
+
+// A faint star field.
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 70% 80%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 85% 20%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 10% 85%, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 600px 600px;
+  opacity: 0.6;
+  z-index: -1;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  backdrop-filter: blur(6px);
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+button,
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-solid);
+  color: var(--text);
+  padding: 0.55rem 1rem;
+  transition:
+    transform 0.08s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  &.primary {
+    background: linear-gradient(135deg, #39d6a0, #7cf5c4);
+    color: #04140e;
+    border-color: transparent;
+    font-weight: 650;
+  }
+  &.warn {
+    border-color: rgba(255, 180, 84, 0.4);
+    color: var(--accent-2);
+  }
+  &.ghost {
+    background: transparent;
+  }
+  &.danger-btn {
+    border-color: rgba(255, 107, 122, 0.35);
+    color: var(--danger);
+    &:hover:not(:disabled) {
+      border-color: var(--danger);
+    }
+  }
+  &.small {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.85rem;
+  }
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: rgba(5, 9, 20, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  width: 100%;
+
+  &:focus {
+    outline: 2px solid rgba(124, 245, 196, 0.5);
+    outline-offset: 1px;
+  }
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+
+  &.ok {
+    color: var(--accent);
+    border-color: rgba(124, 245, 196, 0.35);
+  }
+  &.warn {
+    color: var(--accent-2);
+    border-color: rgba(255, 180, 84, 0.35);
+  }
+  &.bad {
+    color: var(--danger);
+    border-color: rgba(255, 107, 122, 0.35);
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  display: inline-block;
+  &.on {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

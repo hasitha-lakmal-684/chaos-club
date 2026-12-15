@@ -1,0 +1,67 @@
+{
+  "id": "caves",
+  "title": "Into the Caves",
+  "briefing": "The ration packs are nearly gone. The cave system under the ridge might hold food, if you choose the right way in and the right thing to eat. Pick a route, a light source and what to harvest.",
+  "minContributors": 3,
+  "requiredRoles": ["scientist", "explorer", "commander"],
+  "clues": {
+    "scientist": [
+      { "id": "cave-fungus", "text": "Blue cave fungus is edible and rich in protein. The white kind contains a strong neurotoxin." },
+      { "id": "cave-flame", "text": "Open flames in thin cave air burn the oxygen you need to breathe." }
+    ],
+    "engineer": [
+      { "id": "cave-cracks", "text": "The glowing shaft has fresh cracks. Its walls are unstable." },
+      { "id": "cave-lamps", "text": "Headlamps drain our energy cells. Chem-lights need no power." }
+    ],
+    "explorer": [
+      { "id": "cave-cavern", "text": "The main tunnel opens into a cavern covered in blue growth. I could hear running water in there." },
+      { "id": "cave-fish", "text": "The flooded passage holds pale fish, but you'd have to swim with all your gear." }
+    ],
+    "commander": [
+      { "id": "cave-food", "text": "Food is our next crisis. At this rate, rations run out within days." },
+      { "id": "cave-unsafe", "text": "Standing order: nobody enters a structurally unsafe area." }
+    ],
+    "medic": [{ "id": "cave-toxin", "text": "Neurotoxins act fast, and I can't treat many people at once." }],
+    "pilot": [{ "id": "cave-tremor", "text": "During the landing, our sensors logged tremors near the glowing area." }],
+    "linguist": [{ "id": "cave-glyph", "text": "The cave entrance carries a glyph: a blue circle next to an open mouth." }],
+    "quartermaster": [{ "id": "cave-stock", "text": "We have twelve chem-lights, two torches and four headlamps." }]
+  },
+  "slots": [
+    {
+      "id": "route",
+      "label": "Route",
+      "options": [
+        { "id": "main-tunnel", "label": "The main tunnel", "description": "Dry and wide.", "effects": {} },
+        { "id": "flooded-passage", "label": "The flooded passage", "description": "Short, but wet.", "effects": {} },
+        { "id": "glowing-shaft", "label": "The glowing shaft", "description": "Straight down, eerie light.", "effects": {} }
+      ]
+    },
+    {
+      "id": "light",
+      "label": "Light",
+      "options": [
+        { "id": "chem-lights", "label": "Chem-lights", "description": "Dim but steady.", "effects": { "equipment": -5 } },
+        { "id": "headlamps", "label": "Headlamps", "description": "Bright, hands free.", "effects": { "energy": -10 } },
+        { "id": "torches", "label": "Torches", "description": "Warm and bright.", "effects": {} }
+      ]
+    },
+    {
+      "id": "harvest",
+      "label": "Harvest",
+      "options": [
+        { "id": "blue-fungus", "label": "Blue fungus", "description": "Spongy, smells smoky.", "effects": {} },
+        { "id": "white-fungus", "label": "White fungus", "description": "Plump, smells sweet.", "effects": {} },
+        { "id": "cave-fish", "label": "Cave fish", "description": "Pale, slow, plenty.", "effects": {} }
+      ]
+    }
+  ],
+  "rules": [
+    { "when": { "route": ["main-tunnel"], "harvest": ["blue-fungus"] }, "verdict": "good", "effects": { "food": 45, "water": 20 }, "narrative": "A whole cavern of blue fungus that tastes like smoked mushrooms, with a clean spring trickling beside it." },
+    { "when": { "harvest": ["white-fungus"] }, "verdict": "bad", "effects": { "health": -25, "food": 10 }, "narrative": "The white fungus brings hallucinations, then cramps." },
+    { "when": { "route": ["flooded-passage"], "harvest": ["cave-fish"] }, "verdict": "risky", "effects": { "food": 25, "equipment": -10 }, "narrative": "The fish are real and filling, but the swim ruined some of the gear." },
+    { "when": { "route": ["flooded-passage"], "harvest": ["blue-fungus"] }, "verdict": "risky", "effects": { "food": 10 }, "narrative": "The fungus grows deeper in the dry tunnels. You find only a little." },
+    { "when": { "route": ["main-tunnel"], "harvest": ["cave-fish"] }, "verdict": "risky", "effects": {}, "narrative": "There are no fish in the dry tunnels." },
+    { "when": { "route": ["glowing-shaft"] }, "verdict": "bad", "effects": { "health": -15, "equipment": -10 }, "narrative": "The shaft walls give way. Everyone gets out, bruised and empty-handed." },
+    { "when": { "light": ["torches"] }, "verdict": "risky", "effects": { "oxygen": -10 }, "narrative": "The torches burned your oxygen down there too." }
+  ]
+}

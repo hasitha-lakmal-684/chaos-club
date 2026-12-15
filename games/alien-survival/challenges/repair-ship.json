@@ -1,0 +1,68 @@
+{
+  "id": "repair-ship",
+  "title": "Repair the Ship",
+  "briefing": "If anyone is ever leaving this planet, the ship has to fly again. Today you start the repairs. Decide what to fix first, where the parts come from, and how the crew works.",
+  "minContributors": 3,
+  "requiredRoles": ["engineer", "scientist", "explorer"],
+  "clues": {
+    "scientist": [
+      { "id": "rep-alloy", "text": "The pylon's metal is inert and not radioactive. It conducts electricity better than copper." },
+      { "id": "rep-burns", "text": "Burns from reactor coolant are slow to heal." }
+    ],
+    "engineer": [
+      { "id": "rep-reactor", "text": "Nothing else can be repaired until the reactor runs. Every system draws power from it." },
+      { "id": "rep-spares", "text": "The cargo spares cover maybe half of what the reactor needs." }
+    ],
+    "explorer": [
+      { "id": "rep-ridge", "text": "The only flat launch spot is the northern ridge, a 30 km drive. Without the rover, there's no getting there." },
+      { "id": "rep-chunks", "text": "Loose chunks of pylon metal lie all around its base." }
+    ],
+    "commander": [
+      { "id": "rep-shifts", "text": "Engineering rule: work in shifts, never everyone in the engine room at once." },
+      { "id": "rep-night", "text": "Night temperatures here drop to minus forty." }
+    ],
+    "medic": [{ "id": "rep-tired", "text": "Exhausted people make mistakes around reactors." }],
+    "pilot": [{ "id": "rep-launch", "text": "The northern ridge is the only flat launch site I saw on the way down." }],
+    "linguist": [{ "id": "rep-root", "text": "In the pylon script, the symbols for 'heavy' and 'lightning' share a root." }],
+    "quartermaster": [{ "id": "rep-rover", "text": "The rover is the only vehicle we have, and its parts would fit the reactor." }]
+  },
+  "slots": [
+    {
+      "id": "priority",
+      "label": "Fix first",
+      "options": [
+        { "id": "reactor", "label": "The reactor", "description": "Power for everything.", "effects": {} },
+        { "id": "hull", "label": "The hull breach", "description": "Seal the ship.", "effects": { "equipment": -5 } },
+        { "id": "comms", "label": "Long-range comms", "description": "Call for rescue.", "effects": { "energy": -5 } }
+      ]
+    },
+    {
+      "id": "parts",
+      "label": "Parts from",
+      "options": [
+        { "id": "alien-alloy", "label": "Pylon metal", "description": "Strange, abundant.", "effects": {} },
+        { "id": "salvage-rover", "label": "Strip the rover", "description": "Known parts, ready now.", "effects": {}, "setFlags": ["rover-scrapped"] },
+        { "id": "cargo-spares", "label": "Cargo spares", "description": "What's in the hold.", "effects": { "equipment": -10 } }
+      ]
+    },
+    {
+      "id": "crew",
+      "label": "How the crew works",
+      "options": [
+        { "id": "shifts", "label": "In shifts", "description": "Slower but steady.", "effects": {} },
+        { "id": "everyone", "label": "Everyone at once", "description": "Get it done today.", "effects": {} },
+        { "id": "night-crew", "label": "Through the night", "description": "Work while it's quiet.", "effects": {} }
+      ]
+    }
+  ],
+  "rules": [
+    { "when": { "priority": ["reactor"], "parts": ["alien-alloy"] }, "verdict": "good", "effects": { "energy": 30, "water": 15 }, "setFlags": ["reactor-online"], "narrative": "The pylon metal carries current like nothing we make. The reactor hums back to life, and its waste heat runs the condenser: fresh water by evening." },
+    { "when": { "priority": ["reactor"], "parts": ["salvage-rover"] }, "verdict": "good", "effects": { "energy": 20, "water": 15 }, "setFlags": ["reactor-online"], "narrative": "The reactor restarts on rover parts and the condenser drips again. The rover won't be driving anywhere, though." },
+    { "when": { "priority": ["reactor"], "parts": ["cargo-spares"] }, "verdict": "risky", "effects": { "energy": 10 }, "narrative": "Not enough spares: the reactor sputters at half power." },
+    { "when": { "priority": ["hull"] }, "verdict": "risky", "effects": {}, "narrative": "The hull is sealed, but without reactor power the ship is still a cold, dead shell." },
+    { "when": { "priority": ["comms"] }, "verdict": "bad", "effects": { "health": -15, "equipment": -10 }, "narrative": "With no reactor, the comms rig pulls straight from the damaged cells. The transmitter burns out and starts a fire in the cabin." },
+    { "when": { "crew": ["shifts"] }, "verdict": "good", "effects": {}, "narrative": "Working in shifts kept everyone sharp." },
+    { "when": { "crew": ["everyone"] }, "verdict": "risky", "effects": { "health": -10 }, "narrative": "With everyone crammed into the engine room, two people got coolant burns." },
+    { "when": { "crew": ["night-crew"] }, "verdict": "risky", "effects": { "oxygen": -5, "health": -5 }, "narrative": "Working through a minus-forty night burned extra oxygen and left fingers frostbitten." }
+  ]
+}

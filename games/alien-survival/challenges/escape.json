@@ -1,0 +1,69 @@
+{
+  "id": "escape",
+  "title": "Escape",
+  "briefing": "Today you leave or you don't. One launch attempt, everyone aboard. Choose where to launch from, how to get there, and what goes in the tanks. Check the expedition log: what you did on earlier days matters now.",
+  "minContributors": 3,
+  "requiredRoles": ["engineer", "explorer", "commander"],
+  "clues": {
+    "scientist": [
+      { "id": "esc-settle", "text": "If the fuel was cleaned earlier, a quick second pass removes any dust that settled since." },
+      { "id": "esc-thin", "text": "The higher you go here, the thinner the air. Walking far will cost oxygen." }
+    ],
+    "engineer": [
+      { "id": "esc-rock", "text": "The ship can only lift off from flat, solid rock." },
+      { "id": "esc-rover", "text": "If the rover was stripped for parts, it can't be rebuilt in time. If its axle was never fixed, that's a day's work." }
+    ],
+    "explorer": [
+      { "id": "esc-ridge", "text": "The northern ridge is flat bedrock, 30 km away. The crash site and the dome plain are soft sand." },
+      { "id": "esc-walk", "text": "Walking to the ridge would take all day in thin air." }
+    ],
+    "commander": [
+      { "id": "esc-once", "text": "One launch attempt. Every survivor goes, or nobody does." },
+      { "id": "esc-log", "text": "Check our log: did we clean the fuel, and what happened to the rover?" }
+    ],
+    "medic": [{ "id": "esc-injured", "text": "Walking 30 km in thin air would push the injured to their limit." }],
+    "pilot": [{ "id": "esc-fly", "text": "I can fly us out from the ridge. Not from sand." }],
+    "linguist": [{ "id": "esc-farewell", "text": "The dome's last message translates as 'go well, heavy ones'." }],
+    "quartermaster": [{ "id": "esc-ledger", "text": "My ledger shows exactly which parts went where. Ask me about the rover." }]
+  },
+  "slots": [
+    {
+      "id": "site",
+      "label": "Launch site",
+      "options": [
+        { "id": "ridge", "label": "The northern ridge", "description": "Far, flat, high.", "effects": {} },
+        { "id": "crash-site", "label": "Right here at the crash site", "description": "No travel needed.", "effects": {} },
+        { "id": "dome-plain", "label": "The plain by the dome", "description": "Wide open space.", "effects": { "oxygen": -5 } }
+      ]
+    },
+    {
+      "id": "travel",
+      "label": "Getting there",
+      "options": [
+        { "id": "rover", "label": "Drive the rover", "description": "If it still works.", "effects": {} },
+        { "id": "repair-and-drive", "label": "Fix the rover, then drive", "description": "A day of repairs first.", "effects": { "equipment": -20, "energy": -10 } },
+        { "id": "walk", "label": "Walk", "description": "Everyone on foot.", "effects": { "oxygen": -25 } }
+      ]
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel",
+      "options": [
+        { "id": "filtered", "label": "Filter it once more", "description": "Takes time and power.", "effects": { "energy": -10 } },
+        { "id": "as-is", "label": "Use it as is", "description": "Launch sooner.", "effects": {} }
+      ]
+    }
+  ],
+  "rules": [
+    { "when": { "site": ["crash-site", "dome-plain"] }, "verdict": "bad", "effects": { "health": -40 }, "narrative": "The landing struts sink into the sand. The ship tips on lift-off and slams back down." },
+    { "when": { "travel": ["rover"] }, "whenFlags": ["rover-repaired"], "whenNotFlags": ["rover-scrapped"], "verdict": "good", "effects": {}, "narrative": "The rover you fixed on the first day carries everyone to the ridge." },
+    { "when": { "travel": ["rover"] }, "whenNotFlags": ["rover-repaired", "rover-scrapped"], "verdict": "bad", "effects": { "health": -10, "oxygen": -20 }, "narrative": "The rover's axle is still snapped. It doesn't move, and you end up walking anyway." },
+    { "when": { "travel": ["rover", "repair-and-drive"] }, "whenFlags": ["rover-scrapped"], "verdict": "bad", "effects": { "oxygen": -25, "health": -10 }, "narrative": "The rover was stripped for the reactor. There's nothing left to drive, so you walk the whole way." },
+    { "when": { "travel": ["repair-and-drive"] }, "whenNotFlags": ["rover-scrapped"], "verdict": "good", "effects": {}, "narrative": "A day of repairs, then a long bumpy drive to the ridge." },
+    { "when": { "travel": ["walk"] }, "verdict": "risky", "effects": { "health": -10 }, "narrative": "Thirty kilometres on foot. Everyone makes it, gasping." },
+    { "when": { "fuel": ["filtered"] }, "whenFlags": ["fuel-clean"], "verdict": "good", "effects": {}, "narrative": "The engines burn clean all the way to orbit." },
+    { "when": { "fuel": ["filtered"] }, "whenNotFlags": ["fuel-clean"], "verdict": "risky", "effects": { "health": -10 }, "narrative": "You filter what you can in a hurry. The engines cough, then hold." },
+    { "when": { "fuel": ["as-is"] }, "whenFlags": ["fuel-clean"], "verdict": "good", "effects": {}, "narrative": "The fuel was cleaned days ago. The engines roar." },
+    { "when": { "fuel": ["as-is"] }, "whenNotFlags": ["fuel-clean"], "verdict": "bad", "effects": { "health": -45 }, "narrative": "The injectors clog at altitude, just like last time." }
+  ]
+}

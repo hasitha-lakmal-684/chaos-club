@@ -1,0 +1,28 @@
+{
+  "name": "@chaos-club/game-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --conditions=source src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@chaos-club/shared-contracts": "0.1.0",
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/static": "^8.2.0",
+    "better-sqlite3": "^12.4.1",
+    "drizzle-orm": "^0.45.0",
+    "fastify": "^5.6.0",
+    "socket.io": "^4.8.1",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "drizzle-kit": "^0.31.5",
+    "socket.io-client": "^4.8.1"
+  }
+}

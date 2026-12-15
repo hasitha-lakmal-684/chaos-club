@@ -1,0 +1,71 @@
+{
+  "id": "toxic-storm",
+  "title": "Toxic Storm",
+  "briefing": "A green-black storm front is rolling in from the west. It arrives in three hours and will last all night. Decide where the crew shelters, how you seal it, and what you do about power.",
+  "minContributors": 3,
+  "requiredRoles": ["scientist", "engineer", "explorer"],
+  "clues": {
+    "scientist": [
+      { "id": "storm-acid", "text": "The storm carries acidic vapour. It dissolves plastics within minutes; metal and sealant foam hold up." },
+      { "id": "storm-heavy", "text": "The vapour is heavier than air. It pools in low places and gets sucked into anything that inhales." }
+    ],
+    "engineer": [
+      { "id": "storm-rod", "text": "The hull plating will draw lightning. Without a grounding rod, anyone inside gets shocked. With one, the strikes could recharge our cells." },
+      { "id": "storm-foam", "text": "The emergency kit's sealant foam sets in two minutes and resists most chemicals." },
+      { "id": "storm-generator", "text": "Running the generator during a lightning storm turns the whole hull into a live wire." }
+    ],
+    "explorer": [
+      { "id": "storm-cave", "text": "The cave mouth breathes: it exhales by day and inhales at night. The storm hits at night." },
+      { "id": "storm-dig", "text": "Digging a shelter means hours of shovelling in the open before the storm arrives." }
+    ],
+    "commander": [
+      { "id": "storm-timing", "text": "The front reaches us in three hours and lasts about nine." },
+      { "id": "storm-cold", "text": "Shutting everything down means nine hours of freezing dark. The injured may not take it well." }
+    ],
+    "medic": [{ "id": "storm-wounds", "text": "Two of the crew still have open wounds. Cold and fumes would hit them hardest." }],
+    "pilot": [{ "id": "storm-static", "text": "From orbit, storms like this showed enormous static discharges." }],
+    "linguist": [{ "id": "storm-glyph", "text": "The pylon shows a figure holding a spike up toward the sky while green clouds pass." }],
+    "quartermaster": [{ "id": "storm-stock", "text": "We have one can of sealant foam and one roll of tarp. Enough for one shelter, not both." }]
+  },
+  "slots": [
+    {
+      "id": "shelter",
+      "label": "Shelter",
+      "options": [
+        { "id": "wreck-hull", "label": "Inside the wreck's hull", "description": "Metal walls, already standing.", "effects": {} },
+        { "id": "cave-mouth", "label": "The cave mouth", "description": "Rock overhead, out of the wind.", "effects": { "oxygen": -5 } },
+        { "id": "dig-in", "label": "Dig a dugout", "description": "Below the wind line.", "effects": { "energy": -5, "health": -5 } }
+      ]
+    },
+    {
+      "id": "seal",
+      "label": "Seal it with",
+      "options": [
+        { "id": "foam", "label": "Sealant foam", "description": "Sprayed into every gap.", "effects": { "equipment": -5 } },
+        { "id": "tarp", "label": "Plastic tarp", "description": "Quick to hang.", "effects": {} },
+        { "id": "none", "label": "Nothing", "description": "Save the supplies.", "effects": {} }
+      ]
+    },
+    {
+      "id": "power",
+      "label": "Power plan",
+      "options": [
+        { "id": "shutdown", "label": "Shut everything down", "description": "No sparks, no risk.", "effects": {} },
+        { "id": "lightning-rod", "label": "Rig a lightning rod", "description": "Ground the hull.", "effects": { "minerals": -3, "equipment": -5 } },
+        { "id": "generator", "label": "Run the generator", "description": "Heat and light all night.", "effects": { "energy": -15 } }
+      ]
+    }
+  ],
+  "rules": [
+    { "when": { "shelter": ["wreck-hull"], "power": ["lightning-rod"] }, "verdict": "good", "effects": { "energy": 30 }, "narrative": "Lightning hammers the rod all night. By dawn every cell is full." },
+    { "when": { "shelter": ["wreck-hull"], "power": ["shutdown"] }, "verdict": "risky", "effects": { "health": -10 }, "narrative": "A freezing night in the dark hull. Everyone survives, barely warm." },
+    { "when": { "shelter": ["wreck-hull"], "power": ["generator"] }, "verdict": "bad", "effects": { "health": -20 }, "narrative": "Lightning finds the hull and the running generator. The shock throws people across the cabin." },
+    { "when": { "shelter": ["cave-mouth"] }, "verdict": "bad", "effects": { "health": -25 }, "narrative": "At nightfall the cave inhales, and the storm pours in after you." },
+    { "when": { "shelter": ["dig-in"] }, "verdict": "risky", "effects": {}, "narrative": "The dugout holds, but hours of digging in the open left everyone coughing." },
+    { "when": { "seal": ["foam"], "shelter": ["wreck-hull", "dig-in"] }, "verdict": "good", "effects": {}, "narrative": "The foam seals hold all night." },
+    { "when": { "seal": ["tarp"] }, "verdict": "bad", "effects": { "health": -20 }, "narrative": "The tarp melts in minutes and acid vapour seeps in." },
+    { "when": { "seal": ["none"] }, "verdict": "bad", "effects": { "health": -30 }, "narrative": "Unsealed, the shelter fills with acid vapour." },
+    { "when": { "power": ["lightning-rod"], "shelter": ["cave-mouth", "dig-in"] }, "verdict": "risky", "effects": {}, "narrative": "The rod stood in the wrong place and caught nothing useful." },
+    { "when": { "power": ["generator"], "shelter": ["cave-mouth", "dig-in"] }, "verdict": "risky", "effects": { "oxygen": -5 }, "narrative": "The generator fumes had nowhere to go." }
+  ]
+}
